@@ -6,6 +6,7 @@ from marcacao_fotografia.web.admin import admin_bp
 from flask import (
     Flask,
     flash,
+    jsonify,
     redirect,
     render_template,
     request,
@@ -51,6 +52,26 @@ def criar_app() -> Flask:
             "inicio.html",
             tipos_evento=servicos.tipo_evento.listar_tipos_evento(),
         )
+
+    @app.route("/horarios-indisponiveis", methods=["GET"])
+    def horarios_indisponiveis():
+        if not permitir_requisicao("horarios", 30):
+            return jsonify({"erro": "Demasiados pedidos."}), 429
+
+        data_str = request.args.get("data", "")
+        try:
+            data_sessao = date.fromisoformat(data_str)
+        except ValueError:
+            return jsonify({"erro": "Data inválida."}), 400
+
+        horarios = obter_servicos().pedido.listar_horarios_indisponiveis(data_sessao)
+        return jsonify({
+            "data": data_str,
+            "horarios": [
+                {"inicio": inicio.strftime("%H:%M"), "fim": fim.strftime("%H:%M")}
+                for inicio, fim in horarios
+            ],
+        })
 
     @app.route("/submeter", methods=["POST"])
     def submeter_pedido():

@@ -1,4 +1,5 @@
-# Beatriz Vilaça - Fotografia 
+# Beatriz Vilaça - Fotografia
+
 ## Sistema de Marcação de Sessões Fotográficas
 
 Sistema de gestão e acompanhamento de pedidos de marcação de sessões fotográficas desenvolvido no âmbito do projeto final da UFCD 5425. 
@@ -15,52 +16,113 @@ Para a minha equipa este sistema traz a vantagem de centralizar a gestão dos pe
 ```text
 .
 ├── docs/
-│   └── schema.sql                 # Estrutura e dados iniciais da base de dados
+│   └── schema.sql                 # Esquema PostgreSQL e tipos de evento iniciais
+├── scripts/
+│   └── create_admin.py            # Utilitário interativo para criar administradores
 ├── src/marcacao_fotografia/
-│   ├── app.py                     # Rotas e configuração da aplicação Flask
-│   ├── config.py                  # Variáveis de ambiente
-│   ├── database.py                # Ligação e inicialização da base de dados
-│   ├── domain/                    # Entidades e regras do domínio
-│   ├── repositories/              # Persistência dos dados
-│   ├── services/                  # Regras de negócio
-│   ├── templates/                 # Páginas HTML
-│   └── tests/                     # Testes automatizados
-├── pyproject.toml                 # Metadados e dependências do projeto
-└── requirements.txt                # Dependências fixas
+│   ├── app.py                     # Criação da aplicação e rotas públicas
+│   ├── config.py                  # Leitura das variáveis de ambiente
+│   ├── database.py                # Ligação PostgreSQL e inicialização do esquema
+│   ├── main.py                    # Exportação da aplicação Flask
+│   ├── domain/                    # Entidades, validações e estados do domínio
+│   ├── repositories/              # Operações de leitura e escrita na base de dados
+│   ├── services/                  # Regras de negócio e fluxos da aplicação
+│   ├── templates/                 # Páginas Jinja/HTML pública e administrativa
+│   ├── tests/                     # Testes unitários e de integração com mocks
+│   └── web/
+│       ├── auth.py                # Rotas de login e logout
+│       ├── admin.py               # Rotas e ações do painel administrativo
+│       ├── decorators.py          # Proteção das rotas administrativas
+│       ├── seguranca.py           # Validação CSRF e limite de requisições
+│       ├── servicos.py            # Construção dos serviços e gestão da ligação
+│       └── inicio.py              # Blueprint adicional da página inicial
+├── pyproject.toml                 # Metadados e dependências do pacote
+└── requirements.txt               # Dependências fixadas
 ```
 
-## Funcionalidades Previstas
-- Pedido de marcação de sessão fotográfica
-- Geração de código único de seguimento do estado do pedido
-- Consulta do estado do pedido
-- Área administrativa 
-- Alteração de estado dos pedidos
-- Gestão de agenda com datas disponíveis
+## Pré-requisitos
 
-## Tecnologias Utilizadas
-- **Linguagem:** Python 3.12+
-- **Framework Web:** Flask
-- **Base de Dados:** PostgreSQL
-- **Controlo de Versões:** Git & GitHub
+- Python 3.12+
+- PostgreSQL em execução
+- Uma base de dados PostgreSQL já criada
+- `pip` atualizado
 
-## Como executar
+## Configuração
 
-Na raiz do projeto, instalar as dependências e iniciar a aplicação com:
+Crie um ficheiro `.env` na raiz do projeto com as seguintes variáveis:
 
-```bash
-pip install -r requirements.txt
+```dotenv
+DATABASE_URL=postgresql://utilizador:password@localhost:5432/nome_da_base
+FLASK_SECRET_KEY=uma-chave-secreta-aleatoria
+FLASK_DEBUG=false
+WHATSAPP_PHONE=351123456789
+```
+
+- `DATABASE_URL` é obrigatória e contém a ligação à base de dados PostgreSQL.
+- `FLASK_SECRET_KEY` é obrigatória e protege as sessões Flask.
+- `FLASK_DEBUG` ativa ou desativa o modo de desenvolvimento.
+- `WHATSAPP_PHONE` é opcional e define o número usado nos links de WhatsApp.
+
+O projeto também aceita estas variáveis através do ambiente do sistema ou do ficheiro `.env`.
+
+## Instalação
+
+Na raiz do projeto:
+
+```powershell
+py -3.12 -m venv .venv
+.venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip
+python -m pip install -e .
+```
+
+Em alternativa, pode instalar diretamente as dependências fixadas:
+
+```powershell
+python -m pip install -r requirements.txt
+```
+
+## Inicialização da base de dados
+
+Não é necessário executar manualmente o ficheiro `docs/schema.sql`: a aplicação executa o esquema na primeira requisição que acede aos serviços.
+
+O esquema cria:
+
+- tabelas de clientes, tipos de evento, administradores, pedidos e limite de requisições;
+- validações para horas e estados dos pedidos;
+- índices para consultas de pedidos;
+- os tipos de evento: `Casamento`, `Aniversário`, `Corporativo` e `Festival`.
+
+## Criar um administrador
+
+Com as variáveis configuradas e o ambiente ativo, execute:
+
+```powershell
+python scripts/create_admin.py
+```
+
+Introduza o username e a password quando solicitados.
+
+## Executar a aplicação
+
+```powershell
 python -m marcacao_fotografia.app
 ```
 
-## Estado Atual
-**Feito:**
-- Base de Dados
-- Estrutura do sistema
+Por omissão, o Flask fica disponível em `http://127.0.0.1:5000`.
 
-**Em desenvolvimento:**
-- Páginas Web
+Páginas principais:
 
-**Por implementar:**
-- Formulário de pedido
-- Login
-- Consulta de pedidos
+- `/` - formulário público e consulta de pedidos;
+- `/login` - início de sessão administrativa;
+- `/admin/` - painel administrativo.
+
+## Executar os testes
+
+Com o pacote instalado no ambiente virtual:
+
+```powershell
+python -m unittest discover -s src/marcacao_fotografia/tests -t src
+```
+
+Os testes cobrem autenticação, domínio, base de dados, repositórios e serviços. Os testes da base de dados usam mocks e não alteram diretamente a base configurada.
