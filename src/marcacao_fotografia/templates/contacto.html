@@ -1,49 +1,14 @@
-<!DOCTYPE html>
-<html lang="pt-PT">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Contacta a Beatriz Vilaça para marcar a tua sessão de fotografia.">
-  <title>Contacto — Beatriz Vilaça</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,500&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
-</head>
-<body class="studio-home">
-  <a class="skip-link" href="#conteudo">Saltar para o conteúdo</a>
-  <header class="site-header" data-header>
-    <div class="header-inner">
-      <a class="brand studio-brand" href="{{ url_for('inicio') }}">beatriz vilaça<span class="dot">.</span></a>
-      <nav class="desktop-nav" aria-label="Navegação principal">
-        <a href="{{ url_for('portfolio') }}">Portefólio</a>
-        <a href="{{ url_for('servicos') }}">Serviços</a>
-        <a href="{{ url_for('sobre') }}">Sobre</a>
-        <a href="{{ url_for('contacto') }}" aria-current="page">Contacto</a>
-        <a class="button button--primary" href="#formulario">FAÇA A SUA MARCAÇÃO</a>
-      </nav>
-      <button class="menu-toggle" type="button" aria-expanded="false" aria-label="Abrir menu">
-        <span></span><span></span>
-      </button>
-    </div>
-    <div class="mobile-menu" aria-hidden="true" inert>
-      <nav aria-label="Navegação móvel">
-        <a href="{{ url_for('portfolio') }}">Portefólio</a>
-        <a href="{{ url_for('servicos') }}">Serviços</a>
-        <a href="{{ url_for('sobre') }}">Sobre</a>
-        <a href="{{ url_for('contacto') }}">Contacto</a>
-        <a href="#formulario">FAÇA A SUA MARCAÇÃO</a>
-      </nav>
-    </div>
-  </header>
-
-  <main id="conteudo">
+{% extends "base.html" %}
+{% set active_page = "contacto" %}
+{% block title %}Contacto — Beatriz Vilaça{% endblock %}
+{% block meta_description %}Contacte-nos para marcar a sua sessão de fotografia.{% endblock %}
+{% block content %}
     <section class="booking-section studio-booking">
       <div class="container">
         <div class="studio-booking-heading" data-reveal>
           <p class="overline">Contacto</p>
-          <h1>Vamos falar sobre a tua sessão.</h1>
-          <p>Dá-me detalhes sobre a data, o local e o que tens em mente — respondo em dois dias úteis com disponibilidade e um orçamento.</p>
+          <h1>Vamos falar sobre a sua sessão.</h1>
+          <p>Dê-me detalhes sobre a data, o local e o que tem em mente — respondo em dois dias úteis com disponibilidade e um orçamento.</p>
           <a class="button button--primary studio-booking-cta" href="#formulario">FAÇA A SUA MARCAÇÃO</a>
         </div>
 
@@ -170,15 +135,4 @@
         </section>
       </div>
     </section>
-  </main>
-
-  <footer class="studio-footer">
-    <div class="container studio-footer-inner">
-      <span>© <span data-year>2026</span> Beatriz Vilaça Fotografia</span>
-      <button class="theme-toggle" id="themeBtn" data-theme-toggle type="button">modo escuro</button>
-      <a href="{{ url_for('inicio') }}">Voltar ao início</a>
-    </div>
-  </footer>
-  <script src="{{ url_for('static', filename='js/main.js') }}" defer></script>
-</body>
-</html>
+{% endblock %}

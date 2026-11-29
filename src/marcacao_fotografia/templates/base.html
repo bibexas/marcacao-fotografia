@@ -10,16 +10,16 @@
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,500&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
 </head>
-<body class="studio-home">
+<body class="{% block body_class %}studio-home{% endblock %}">
   <a class="skip-link" href="#conteudo">Saltar para o conteúdo</a>
   <header class="site-header" data-header>
     <div class="header-inner">
       <a class="brand studio-brand" href="{{ url_for('inicio') }}">beatriz vilaça<span class="dot">.</span></a>
       <nav class="desktop-nav" aria-label="Navegação principal">
-        <a href="{{ url_for('portfolio') }}">Portefólio</a>
-        <a href="{{ url_for('servicos') }}">Serviços</a>
-        <a href="{{ url_for('sobre') }}">Sobre</a>
-        <a href="{{ url_for('contacto') }}">Contacto</a>
+        <a href="{{ url_for('portfolio') }}"{% if active_page|default('') == 'portfolio' %} aria-current="page"{% endif %}>Portefólio</a>
+        <a href="{{ url_for('servicos') }}"{% if active_page|default('') == 'servicos' %} aria-current="page"{% endif %}>Serviços</a>
+        <a href="{{ url_for('sobre') }}"{% if active_page|default('') == 'sobre' %} aria-current="page"{% endif %}>Sobre</a>
+        <a href="{{ url_for('contacto') }}"{% if active_page|default('') == 'contacto' %} aria-current="page"{% endif %}>Contacto</a>
         <a class="button button--primary" href="{{ url_for('contacto') }}">Marcar sessão</a>
       </nav>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-label="Abrir menu">
@@ -28,10 +28,10 @@
     </div>
     <div class="mobile-menu" aria-hidden="true" inert>
       <nav aria-label="Navegação móvel">
-        <a href="{{ url_for('portfolio') }}">Portefólio</a>
-        <a href="{{ url_for('servicos') }}">Serviços</a>
-        <a href="{{ url_for('sobre') }}">Sobre</a>
-        <a href="{{ url_for('contacto') }}">Contacto</a>
+        <a href="{{ url_for('portfolio') }}"{% if active_page|default('') == 'portfolio' %} aria-current="page"{% endif %}>Portefólio</a>
+        <a href="{{ url_for('servicos') }}"{% if active_page|default('') == 'servicos' %} aria-current="page"{% endif %}>Serviços</a>
+        <a href="{{ url_for('sobre') }}"{% if active_page|default('') == 'sobre' %} aria-current="page"{% endif %}>Sobre</a>
+        <a href="{{ url_for('contacto') }}"{% if active_page|default('') == 'contacto' %} aria-current="page"{% endif %}>Contacto</a>
         <a href="{{ url_for('contacto') }}">Marcar sessão</a>
       </nav>
     </div>

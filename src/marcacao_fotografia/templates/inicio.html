@@ -1,43 +1,7 @@
-<!DOCTYPE html>
-<html lang="pt-PT">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Beatriz Vilaça Fotografia — retratos, casamentos e eventos em Portugal.">
-  <title>Beatriz Vilaça — Fotografia</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,500&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
-</head>
-<body class="studio-home">
-  <a class="skip-link" href="#conteudo">Saltar para o conteúdo</a>
-  <header class="site-header" data-header>
-    <div class="header-inner">
-      <a class="brand studio-brand" href="{{ url_for('inicio') }}">beatriz vilaça<span class="dot">.</span></a>
-      <nav class="desktop-nav" aria-label="Navegação principal">
-        <a href="{{ url_for('portfolio') }}">Portefólio</a>
-        <a href="{{ url_for('servicos') }}">Serviços</a>
-        <a href="{{ url_for('sobre') }}">Sobre</a>
-        <a href="{{ url_for('contacto') }}">Contacto</a>
-        <a class="button button--primary" href="{{ url_for('contacto') }}">Marcar sessão</a>
-      </nav>
-      <button class="menu-toggle" type="button" aria-expanded="false" aria-label="Abrir menu">
-        <span></span><span></span>
-      </button>
-    </div>
-    <div class="mobile-menu" aria-hidden="true" inert>
-      <nav aria-label="Navegação móvel">
-        <a href="{{ url_for('portfolio') }}">Portefólio</a>
-        <a href="{{ url_for('servicos') }}">Serviços</a>
-        <a href="{{ url_for('sobre') }}">Sobre</a>
-        <a href="{{ url_for('contacto') }}">Contacto</a>
-        <a href="{{ url_for('contacto') }}">Marcar sessão</a>
-      </nav>
-    </div>
-  </header>
-
-  <main id="conteudo">
+{% extends "base.html" %}
+{% block title %}Beatriz Vilaça — Fotografia{% endblock %}
+{% block meta_description %}Beatriz Vilaça Fotografia — retratos, casamentos e eventos em Portugal.{% endblock %}
+{% block content %}
     <section class="studio-hero" id="sobre">
       <div class="studio-hero-copy" data-reveal>
         <p class="overline">Fotografia de evento</p>
@@ -73,7 +37,7 @@
         </div>
         <div class="studio-sheet" data-reveal>
           <article class="studio-frame">
-            <div class="studio-frame-art f1"><span>Arraial Azeiteiro 2025</span></div>
+            <div class="studio-frame-art f1"><span>Arraial Azeiteiro 2026</span></div>
             <div class="studio-frame-meta"><span>IMG_014</span><span>50mm f/1.8</span></div>
           </article>
           <article class="studio-frame">
@@ -138,15 +102,4 @@
         </div>
       </div>
     </section>
-  </main>
-
-  <footer class="studio-footer">
-    <div class="container studio-footer-inner">
-      <span>© <span data-year>2026</span> Beatriz Vilaça Fotografia</span>
-      <button class="theme-toggle" id="themeBtn" data-theme-toggle type="button">modo escuro</button>
-      <a href="{{ url_for('contacto') }}">Faça a sua marcação</a>
-    </div>
-  </footer>
-  <script src="{{ url_for('static', filename='js/main.js') }}" defer></script>
-</body>
-</html>
+{% endblock %}
