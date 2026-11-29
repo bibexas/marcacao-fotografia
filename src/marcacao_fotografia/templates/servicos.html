@@ -1,52 +1,52 @@
 {% extends "base.html" %}
 {% set active_page = "servicos" %}
 {% block title %}Serviços — Beatriz Vilaça{% endblock %}
-{% block meta_description %}Serviços e preços de fotografia — retrato, casamento e editorial.{% endblock %}
+{% block meta_description %}Serviços e preços de fotografia — retrato individual, eventos noturnos e eventos diários em Braga.{% endblock %}
 {% block body_class %}studio-home studio-services-page{% endblock %}
 {% block content %}
 <div class="page-portfolio">
     <section class="page-heading container" data-reveal>
       <p class="overline">Serviços</p>
       <h1>Pacotes pensados para cada tipo de sessão.</h1>
-      <p>Preços de partida — ajustados consoante local, duração e entregáveis. Todos os pacotes incluem uma conversa prévia para alinhar expectativas.</p>
+      <p>Valores de referência — ajustados consoante local, duração e número de entregáveis. Todos os pacotes incluem alinhamento prévio para preparar a cobertura.</p>
     </section>
 
     <section class="container studio-services-content" aria-label="Pacotes de fotografia">
       <div class="studio-plans studio-service-plans" data-reveal>
         <article class="studio-plan studio-service-plan">
           <h2>Sessão individual</h2>
-          <p class="studio-service-description">Sessão em estúdio ou exterior para uso pessoal ou profissional.</p>
+          <p class="studio-service-description">Sessão em exterior ou localização à escolha para uso pessoal ou profissional.</p>
           <div class="studio-price">120€<span> / sessão</span></div>
           <ul>
             <li>1 hora de sessão</li>
             <li>1 local à escolha</li>
-            <li>20 fotografias editadas</li>
+            <li>20 fotografias editadas em alta resolução</li>
             <li>Entrega em 5 dias úteis</li>
           </ul>
           <a class="button button--secondary" href="{{ url_for('contacto') }}">Marcar sessão</a>
         </article>
         <article class="studio-plan studio-plan-featured studio-service-plan">
           <h2>Evento noturno</h2>
-          <p class="studio-service-description">Cobertura de todo o evento em ambiente noturno.</p>
+          <p class="studio-service-description">Cobertura completa de festivais, serenatas, galas e festas em ambiente noturno.</p>
           <div class="studio-price">950€<span> / dia</span></div>
           <ul>
             <li>Até 10 horas de cobertura</li>
-            <li>Segundo fotógrafo incluído</li>
+            <li>Iluminação dedicada para baixa luz</li>
             <li>400+ fotografias editadas</li>
-            <li>Álbum impresso em papel de algodão</li>
-            <li>Entrega em 4 semanas</li>
+            <li>Galeria online para partilha rápida</li>
+            <li>Entrega completa em até 4 semanas</li>
           </ul>
           <a class="button button--primary" href="{{ url_for('contacto') }}">Marcar sessão</a>
         </article>
         <article class="studio-plan studio-service-plan">
           <h2>Evento diário</h2>
-          <p class="studio-service-description">Cobertura de um evento durante o dia.</p>
+          <p class="studio-service-description">Cobertura documental de encontros, iniciativas culturais ou celebrações durante o dia.</p>
           <div class="studio-price">280€<span> / meio dia</span></div>
           <ul>
-            <li>4 horas de sessão</li>
-            <li>Direção de arte incluída</li>
-            <li>30 fotografias editadas</li>
-            <li>Licença de uso comercial</li>
+            <li>4 horas de cobertura</li>
+            <li>Seleção narrativa do evento</li>
+            <li>80+ fotografias editadas</li>
+            <li>Entrega em galeria privada</li>
           </ul>
           <a class="button button--secondary" href="{{ url_for('contacto') }}">Marcar sessão</a>
         </article>
@@ -60,14 +60,15 @@
             <p>80€</p>
           </div>
           <div class="studio-addon">
-            <h3>Álbum adicional</h3>
-            <p>150€</p>
+            <h3>Entrega prioritária (48h)</h3>
+            <p>75€</p>
           </div>
           <div class="studio-addon">
-            <h3>Deslocação fora do distrito</h3>
+            <h3>Deslocação fora de Braga</h3>
             <p>A combinar</p>
           </div>
         </div>
       </section>
     </section>
+</div>
 {% endblock %}

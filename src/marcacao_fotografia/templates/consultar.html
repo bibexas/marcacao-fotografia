@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% set active_page = "consultar" %}
+{% block title %}Consultar pedido — Beatriz Vilaça{% endblock %}
+{% block meta_description %}Acompanhe o estado do seu pedido de fotografia com o código de consulta.{% endblock %}
+{% block body_class %}studio-home studio-consult-page{% endblock %}
+{% block content %}
+<div class="page-portfolio">
+  <section class="page-heading container" data-reveal>
+    <p class="overline">Acompanhamento</p>
+    <h1>Consulte o estado do seu pedido.</h1>
+    <p>Introduza o código recebido depois de submeter a marcação.</p>
+  </section>
+
+  <section class="container studio-consult-page-content">
+    {% with mensagens = get_flashed_messages(with_categories=true) %}
+      {% for categoria, mensagem in mensagens %}
+        <p class="flash flash--{{ categoria }}" role="status">{{ mensagem }}</p>
+      {% endfor %}
+    {% endwith %}
+
+    <form class="consult-form" method="post" action="{{ url_for('consultar_pedido') }}">
+      <input type="hidden" name="_csrf_token" value="{{ csrf_token }}">
+      <label for="codigo-consulta">Código de consulta</label>
+      <div class="consult-form-controls">
+        <input id="codigo-consulta" name="codigo_consulta" value="{{ codigo_consulta|default('') }}"
+               maxlength="12" autocomplete="off" autocapitalize="characters" required>
+        <button class="button button--primary" type="submit">Consultar</button>
+      </div>
+    </form>
+
+    {% if pedido_consultado %}
+      <section class="request-result" aria-live="polite">
+        <h2>Pedido {{ pedido_consultado.codigo_consulta }}</h2>
+        <p>Estado: <strong>{{ pedido_consultado.estado.value }}</strong></p>
+        <div class="request-actions">
+          {% if link_whatsapp %}
+            <a class="button button--secondary" href="{{ link_whatsapp }}" target="_blank" rel="noopener noreferrer">Falar sobre o pedido pelo WhatsApp</a>
+          {% endif %}
+          {% if pedido_consultado.estado.value == "Pendente" %}
+            <form class="cancel-form" method="post" action="{{ url_for('cancelar_pedido', codigo=pedido_consultado.codigo_consulta) }}">
+              <input type="hidden" name="_csrf_token" value="{{ csrf_token }}">
+              <button class="button button--danger" type="submit">Cancelar pedido</button>
+            </form>
+          {% endif %}
+        </div>
+      </section>
+    {% endif %}
+  </section>
+</div>
+{% endblock %}

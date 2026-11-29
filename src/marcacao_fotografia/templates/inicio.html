@@ -1,14 +1,14 @@
 {% extends "base.html" %}
 {% block title %}Beatriz Vilaça — Fotografia{% endblock %}
-{% block meta_description %}Beatriz Vilaça Fotografia — retratos, casamentos e eventos em Portugal.{% endblock %}
+{% block meta_description %}Beatriz Vilaça Fotografia — cobertura de eventos culturais, festivais, serenatas e retratos em Braga.{% endblock %}
 {% block content %}
     <section class="studio-hero" id="sobre">
       <div class="studio-hero-copy" data-reveal>
-        <p class="overline">Fotografia de evento</p>
+        <p class="overline">Fotografia de evento &amp; retrato · Braga</p>
         <h1>Um eternizar de memórias.</h1>
-        <p class="studio-intro">Sou a Beatriz Vilaça e o meu trabalho é capturar a essência de cada momento, desde momentos reais a poses ensaiadas. Cada sessão é planeada de forma personalizada e adaptada às pessoas à frente da câmara.</p>
+        <p class="studio-intro">Sou a Beatriz Vilaça e o meu trabalho passa por captar a energia real de cada momento — de festivais de música e serenatas noturnas a retratos pensados ao detalhe. Cada cobertura é preparada à medida do ambiente e das pessoas à frente da câmara.</p>
         <div class="studio-actions">
-          <a class="button button--primary" href="{{ url_for('servicos') }}">Ver serviços e preços</a>
+          <a class="button button--primary" href="{{ url_for('contacto') }}">Marcar uma sessão</a>
           <a class="button button--secondary" href="{{ url_for('portfolio') }}">Ver portefólio</a>
         </div>
       </div>
@@ -56,26 +56,23 @@
       <div class="container">
         <div class="studio-section-head" data-reveal>
           <h2>Serviços</h2>
-          <a class="section-link" href="{{ url_for('contacto') }}">Perguntar sobre pacotes</a>
+          <a class="section-link" href="{{ url_for('servicos') }}">Ver serviços e preços</a>
         </div>
         <div class="studio-plans" data-reveal>
           <article class="studio-plan">
             <h3>Retrato individual</h3>
-            <p>Sessão em estúdio ou exterior.</p>
+            <p>Sessão em exterior ou localização à escolha, para marca pessoal ou portefólio.</p>
             <div class="studio-price">120€<span> / sessão</span></div>
-            <a class="button button--secondary" href="{{ url_for('servicos') }}">Ver detalhes</a>
           </article>
           <article class="studio-plan studio-plan-featured">
             <h3>Evento noturno</h3>
-            <p>Cobertura de todo o evento em ambiente noturno.</p>
+            <p>Cobertura integral de festivais, serenatas, galas e celebrações em ambiente noturno.</p>
             <div class="studio-price">950€<span> / dia</span></div>
-            <a class="button button--primary" href="{{ url_for('servicos') }}">Ver detalhes</a>
           </article>
           <article class="studio-plan">
             <h3>Evento diário</h3>
-            <p>Cobertura de um evento durante o dia.</p>
+            <p>Cobertura documental de encontros, iniciativas culturais e celebrações privadas.</p>
             <div class="studio-price">280€<span> / meio dia</span></div>
-            <a class="button button--secondary" href="{{ url_for('servicos') }}">Ver detalhes</a>
           </article>
         </div>
       </div>
@@ -84,20 +81,20 @@
     <section class="studio-section studio-testimonials">
       <div class="container">
         <div class="studio-section-head" data-reveal>
-          <h2>O que dizem os clientes</h2>
+          <h2>Feedback de quem já fotografou comigo</h2>
         </div>
         <div class="studio-quotes" data-reveal>
           <figure>
-            <blockquote>“Esquecemo-nos por completo da câmara. As fotos parecem o dia como realmente aconteceu, sem nada forçado.”</blockquote>
-            <figcaption>— Inês e Rui, casamento em junho</figcaption>
+            <blockquote>“Conseguiu captar exatamente o ambiente do festival e a reação do público em palco, mesmo com luz difícil.”</blockquote>
+            <figcaption>— Organização de Festival Académico, Braga</figcaption>
           </figure>
           <figure>
-            <blockquote>“Precisava de retratos para o site da empresa e detestava fotografar-me. Tornou o processo tranquilo e o resultado ficou muito natural.”</blockquote>
-            <figcaption>— Marta Sousa, retrato profissional</figcaption>
+            <blockquote>“Precisava de retratos para o meu portefólio profissional e costumava sentir-me pouco à vontade. O processo foi leve e natural.”</blockquote>
+            <figcaption>— Marta Sousa, sessão de retrato</figcaption>
           </figure>
           <figure>
-            <blockquote>“Entregou o catálogo dentro do prazo e com uma direção visual muito mais forte do que pedimos.”</blockquote>
-            <figcaption>— Estúdio Verde, campanha de produto</figcaption>
+            <blockquote>“Entrega rápida, atenção aos detalhes do evento e fotografias com uma identidade visual muito consistente.”</blockquote>
+            <figcaption>— Comissão de Celebração Privada</figcaption>
           </figure>
         </div>
       </div>

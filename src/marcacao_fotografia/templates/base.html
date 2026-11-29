@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="{% block meta_description %}Beatriz Vilaça Fotografia — retratos, casamentos e eventos em Portugal.{% endblock %}">
+  <meta name="description" content="{% block meta_description %}Beatriz Vilaça Fotografia — eventos académicos, festivais, retratos e celebrações privadas em Braga e no Norte de Portugal.{% endblock %}">
   <title>{% block title %}Beatriz Vilaça — Fotografia{% endblock %}</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -19,8 +19,8 @@
         <a href="{{ url_for('portfolio') }}"{% if active_page|default('') == 'portfolio' %} aria-current="page"{% endif %}>Portefólio</a>
         <a href="{{ url_for('servicos') }}"{% if active_page|default('') == 'servicos' %} aria-current="page"{% endif %}>Serviços</a>
         <a href="{{ url_for('sobre') }}"{% if active_page|default('') == 'sobre' %} aria-current="page"{% endif %}>Sobre</a>
-        <a href="{{ url_for('contacto') }}"{% if active_page|default('') == 'contacto' %} aria-current="page"{% endif %}>Contacto</a>
-        <a class="button button--primary" href="{{ url_for('contacto') }}">Marcar sessão</a>
+        <a href="{{ url_for('consultar_pedido') }}"{% if active_page|default('') == 'consultar' %} aria-current="page"{% endif %}>Consultar pedido</a>
+        <a class="button button--primary" href="{{ url_for('contacto') }}"{% if active_page|default('') == 'contacto' %} aria-current="page"{% endif %}>Marcar sessão</a>
       </nav>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-label="Abrir menu">
         <span></span><span></span>
@@ -31,8 +31,8 @@
         <a href="{{ url_for('portfolio') }}"{% if active_page|default('') == 'portfolio' %} aria-current="page"{% endif %}>Portefólio</a>
         <a href="{{ url_for('servicos') }}"{% if active_page|default('') == 'servicos' %} aria-current="page"{% endif %}>Serviços</a>
         <a href="{{ url_for('sobre') }}"{% if active_page|default('') == 'sobre' %} aria-current="page"{% endif %}>Sobre</a>
-        <a href="{{ url_for('contacto') }}"{% if active_page|default('') == 'contacto' %} aria-current="page"{% endif %}>Contacto</a>
-        <a href="{{ url_for('contacto') }}">Marcar sessão</a>
+        <a href="{{ url_for('consultar_pedido') }}"{% if active_page|default('') == 'consultar' %} aria-current="page"{% endif %}>Consultar pedido</a>
+        <a href="{{ url_for('contacto') }}"{% if active_page|default('') == 'contacto' %} aria-current="page"{% endif %}>Marcar sessão</a>
       </nav>
     </div>
   </header>
@@ -43,8 +43,8 @@
 
   <footer class="studio-footer">
     <div class="container studio-footer-inner">
-      <span>© <span data-year>2026</span> Beatriz Vilaça Fotografia</span>
-      <button class="theme-toggle" data-theme-toggle type="button">modo escuro</button>
+      <span>© <span data-year>2026</span> Beatriz Vilaça Fotografia · Braga</span>
+      <button class="theme-toggle" data-theme-toggle type="button" aria-label="Alternar tema claro/escuro">modo escuro</button>
       <a href="{{ url_for('inicio') }}">Voltar ao início</a>
     </div>
   </footer>

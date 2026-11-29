@@ -1,15 +1,14 @@
 {% extends "base.html" %}
 {% set active_page = "contacto" %}
 {% block title %}Contacto — Beatriz Vilaça{% endblock %}
-{% block meta_description %}Contacte-nos para marcar a sua sessão de fotografia.{% endblock %}
+{% block meta_description %}Contacte Beatriz Vilaça para marcar a sua sessão de fotografia ou cobertura de evento em Braga.{% endblock %}
 {% block content %}
     <section class="booking-section studio-booking">
       <div class="container">
         <div class="studio-booking-heading" data-reveal>
           <p class="overline">Contacto</p>
           <h1>Vamos falar sobre a sua sessão.</h1>
-          <p>Dê-me detalhes sobre a data, o local e o que tem em mente — respondo em dois dias úteis com disponibilidade e um orçamento.</p>
-          <a class="button button--primary studio-booking-cta" href="#formulario">FAÇA A SUA MARCAÇÃO</a>
+          <p>Partilhe os detalhes sobre a data, o local e o tipo de evento — respondo em até dois dias úteis com disponibilidade e proposta.</p>
         </div>
 
         {% with mensagens = get_flashed_messages(with_categories=true) %}
@@ -23,35 +22,19 @@
             <h2>Pedido enviado</h2>
             <p>O seu código de consulta é:</p>
             <strong class="request-code">{{ pedido_criado.codigo_consulta }}</strong>
-            <p>Guarde este código para consultar o estado do pedido.</p>
-            {% if link_whatsapp %}
-              <a class="button button--secondary" href="{{ link_whatsapp }}" target="_blank" rel="noopener noreferrer">Continuar pelo WhatsApp</a>
-            {% endif %}
+            <p>Guarde este código para acompanhar o estado do pedido.</p>
+            <div class="request-actions">
+              <a class="button button--secondary" href="{{ url_for('consultar_pedido', codigo=pedido_criado.codigo_consulta) }}">Consultar o estado do pedido</a>
+              {% if link_whatsapp %}
+                <a class="button button--secondary" href="{{ link_whatsapp }}" target="_blank" rel="noopener noreferrer">Continuar pelo WhatsApp</a>
+              {% endif %}
+            </div>
           </section>
         {% endif %}
 
-        <section class="studio-contact-info" aria-label="Informações de contacto e perguntas frequentes">
-          <div class="studio-contact-list">
-            <a href="mailto:abeatrizvg@outlook.pt">abeatrizvg@outlook.pt</a>
-            <a href="tel:+351933360367">+351 933 360 367</a>
-            <a href="https://instagram.com/beatrizvilaca.fotografia" target="_blank" rel="noopener noreferrer">@beatrizvilaca.fotografia</a>
-          </div>
-
-          <div class="studio-faq">
-            <details>
-              <summary>Com que antecedência devo marcar?</summary>
-              <p>Para eventos com mais de 100 convidados, recomenda-se pelo menos 1 mês de antecedência. Para eventos menores, 2 semanas costuma ser suficiente.</p>
-            </details>
-            <details>
-              <summary>É preciso pagar sinal?</summary>
-              <p>Sim, 30% no ato da marcação para reservar a data, o restante até ao dia da sessão.</p>
-            </details>
-            <details>
-              <summary>Fazes sessões fora de Portugal continental?</summary>
-              <p>Sim, com deslocação a combinar consoante o destino.</p>
-            </details>
-          </div>
-        </section>
+        <noscript>
+          <p class="flash flash--erro" role="status">Ative o JavaScript para consultar os horários disponíveis antes de submeter o pedido.</p>
+        </noscript>
 
         <form id="formulario" class="studio-booking-form" method="post"
               action="{{ url_for('submeter_pedido') }}"
@@ -80,17 +63,19 @@
               <label>Data
                 <input name="data_sessao" type="date" required>
               </label>
-              <p class="field-full" id="horarios-indisponiveis" role="status" aria-live="polite"></p>
-              <label>Início
-                <input name="hora_inicio" type="text" inputmode="numeric" placeholder="HH:MM"
-                       pattern="(?:[01][0-9]|2[0-3]):[0-5][0-9]"
-                       title="Indique a hora no formato 24 horas, por exemplo 14:30." required>
-              </label>
-              <label>Fim
-                <input name="hora_fim" type="text" inputmode="numeric" placeholder="HH:MM"
-                       pattern="(?:[01][0-9]|2[0-3]):[0-5][0-9]"
-                       title="Indique a hora no formato 24 horas, por exemplo 16:30." required>
-              </label>
+              <p class="field-full availability-status" id="horarios-indisponiveis" role="status" aria-live="polite"></p>
+              <fieldset class="time-choice-field">
+                <legend>Hora de início</legend>
+                <div class="time-choice-options" data-time-start role="radiogroup" aria-label="Horas de início" aria-describedby="horarios-indisponiveis">
+                  <p class="time-choice-placeholder">Selecione primeiro uma data.</p>
+                </div>
+              </fieldset>
+              <fieldset class="time-choice-field">
+                <legend>Hora de fim</legend>
+                <div class="time-choice-options" data-time-end role="radiogroup" aria-label="Horas de fim" aria-describedby="horarios-indisponiveis">
+                  <p class="time-choice-placeholder">Selecione primeiro uma data.</p>
+                </div>
+              </fieldset>
               <label class="field-full">Localização
                 <input name="localizacao" required>
               </label>
@@ -99,40 +84,39 @@
               </label>
             </div>
             <div class="booking-submit">
-              <p>O pedido fica pendente até ser confirmado. A submissão não garante a reserva do horário.</p>
+              <p>O pedido fica pendente até ser confirmado. A submissão não garante a reserva imediata do horário.</p>
               <button class="button button--primary" type="submit">Submeter pedido</button>
             </div>
           </fieldset>
         </form>
 
-        <section class="consult-section studio-consult">
-          <div>
-            <p class="overline">Já enviou um pedido?</p>
-            <h2>Consulte o estado da sua marcação</h2>
-            <p>Introduza o código de consulta recebido ao submeter o pedido.</p>
-          </div>
-          <form class="consult-form" method="post" action="{{ url_for('consultar_pedido') }}">
-            <input type="hidden" name="_csrf_token" value="{{ csrf_token }}">
-            <label for="codigo-consulta">Código de consulta</label>
-            <input id="codigo-consulta" name="codigo_consulta" required>
-            <button class="button button--secondary" type="submit">Consultar</button>
-          </form>
-          {% if pedido_consultado %}
-            <div class="request-result">
-              <h3>Pedido {{ pedido_consultado.codigo_consulta }}</h3>
-              <p>Estado: {{ pedido_consultado.estado.value }}</p>
-              {% if link_whatsapp %}
-                <a class="button button--secondary" href="{{ link_whatsapp }}" target="_blank" rel="noopener noreferrer">Continuar pelo WhatsApp</a>
-              {% endif %}
-              {% if pedido_consultado.estado.value == "Pendente" %}
-                <form class="cancel-form" method="post" action="{{ url_for('cancelar_pedido', codigo=pedido_consultado.codigo_consulta) }}">
-                  <input type="hidden" name="_csrf_token" value="{{ csrf_token }}">
-                  <button class="button button--danger" type="submit">Cancelar pedido</button>
-                </form>
-              {% endif %}
+        <section class="studio-contact-info" aria-label="Informações de contacto e perguntas frequentes">
+          <div class="studio-contact-column">
+            <h2>Contactos</h2>
+            <div class="studio-contact-list">
+              <a href="mailto:abeatrizvg@outlook.pt">abeatrizvg@outlook.pt</a>
+              <a href="tel:+351933360367">+351 933 360 367</a>
+              <a href="https://instagram.com/beatrizvilaca.fotografia" target="_blank" rel="noopener noreferrer">@beatrizvilaca.fotografia</a>
             </div>
-          {% endif %}
+          </div>
+
+          <div class="studio-faq">
+            <h2>Perguntas frequentes</h2>
+            <details>
+              <summary>Com que antecedência devo marcar?</summary>
+              <p>Para eventos com mais de 100 pessoas ou festivais, recomenda-se pelo menos 1 mês de antecedência. Para sessões de retrato ou eventos mais pequenos, 2 semanas costuma ser suficiente.</p>
+            </details>
+            <details>
+              <summary>É preciso pagar sinal?</summary>
+              <p>Sim, 30% no ato da confirmação para reservar a data, e o restante até ao dia da sessão ou evento.</p>
+            </details>
+            <details>
+              <summary>Fazes deslocações fora de Braga?</summary>
+              <p>Sim, trabalho em Braga e em todo o Norte, com deslocações para o resto do país a combinar consoante o destino.</p>
+            </details>
+          </div>
         </section>
+
       </div>
     </section>
 {% endblock %}

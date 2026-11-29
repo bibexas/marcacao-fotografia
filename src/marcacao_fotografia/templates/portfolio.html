@@ -1,62 +1,63 @@
 {% extends "base.html" %}
 {% set active_page = "portfolio" %}
 {% block title %}Portefólio — Beatriz Vilaça{% endblock %}
-{% block meta_description %}Portefólio de fotografia — casamentos, retratos, editorial e eventos.{% endblock %}
+{% block meta_description %}Portefólio de fotografia — festivais, eventos académicos, retratos e celebrações em Braga.{% endblock %}
 {% block body_class %}studio-home studio-portfolio{% endblock %}
 {% block content %}
 <div class="page-portfolio">
     <section class="page-heading container" data-reveal>
       <p class="overline">Portefólio</p>
       <h1>Uma folha de contacto do trabalho recente.</h1>
-      <p>Uma seleção de casamentos, retratos, editoriais e eventos. Cada imagem pode ser substituída por uma fotografia da sessão correspondente.</p>
+      <p>Seleção de festivais de tunas, serenatas, eventos académicos, retratos e celebrações privadas registados em Braga e arredores.</p>
     </section>
 
     <section class="container studio-portfolio-content" aria-label="Trabalhos fotográficos">
       <div class="portfolio-filters" role="group" aria-label="Filtrar fotografias" data-portfolio-filters>
         <button class="is-active" type="button" data-filter="todos" aria-pressed="true">Todos</button>
-        <button type="button" data-filter="casamento" aria-pressed="false">Casamento</button>
+        <button type="button" data-filter="festivais" aria-pressed="false">Festivais &amp; Palco</button>
+        <button type="button" data-filter="academico" aria-pressed="false">Académico &amp; Serenatas</button>
         <button type="button" data-filter="retrato" aria-pressed="false">Retrato</button>
-        <button type="button" data-filter="editorial" aria-pressed="false">Editorial</button>
-        <button type="button" data-filter="evento" aria-pressed="false">Evento</button>
+        <button type="button" data-filter="celebracoes" aria-pressed="false">Celebrações</button>
       </div>
 
       <div class="portfolio-grid">
-        <figure class="portfolio-item" data-category="casamento" data-portfolio-item>
-          <div class="portfolio-placeholder f1" role="img" aria-label="Fotografia de casamento"><span>Casamento</span></div>
-          <figcaption><span>IMG_014</span><span>50mm f/1.8</span></figcaption>
+        <figure class="portfolio-item" data-category="festivais" data-portfolio-item>
+          <div class="portfolio-placeholder f1" role="img" aria-label="X MomenTMUM"><span>X MomenTMUM</span></div>
+          <figcaption><span>IMG_014 · Palco</span><span>50mm f/1.8</span></figcaption>
         </figure>
         <figure class="portfolio-item" data-category="retrato" data-portfolio-item>
-          <div class="portfolio-placeholder f2" role="img" aria-label="Retrato"><span>Retrato</span></div>
-          <figcaption><span>IMG_027</span><span>85mm f/1.4</span></figcaption>
+          <div class="portfolio-placeholder f2" role="img" aria-label="Retrato em exterior"><span>Retrato Exterior</span></div>
+          <figcaption><span>IMG_027 · Luz natural</span><span>85mm f/1.4</span></figcaption>
         </figure>
-        <figure class="portfolio-item" data-category="editorial" data-portfolio-item>
-          <div class="portfolio-placeholder f3" role="img" aria-label="Fotografia editorial"><span>Editorial</span></div>
-          <figcaption><span>IMG_041</span><span>35mm f/2.0</span></figcaption>
+        <figure class="portfolio-item" data-category="festivais" data-portfolio-item>
+          <div class="portfolio-placeholder f3" role="img" aria-label="XIX Cidade Berço"><span>XIX Cidade Berço</span></div>
+          <figcaption><span>IMG_041 · Espetáculo</span><span>35mm f/2.0</span></figcaption>
         </figure>
-        <figure class="portfolio-item" data-category="evento" data-portfolio-item>
-          <div class="portfolio-placeholder f4" role="img" aria-label="Fotografia de evento"><span>Evento</span></div>
-          <figcaption><span>IMG_058</span><span>24mm f/2.8</span></figcaption>
+        <figure class="portfolio-item" data-category="academico" data-portfolio-item>
+          <div class="portfolio-placeholder f4" role="img" aria-label="Arraial Azeiteiro 2026"><span>Arraial Azeiteiro</span></div>
+          <figcaption><span>IMG_058 · Noite</span><span>24mm f/2.8</span></figcaption>
+        </figure>
+        <figure class="portfolio-item" data-category="celebracoes" data-portfolio-item>
+          <div class="portfolio-placeholder f5" role="img" aria-label="Celebração privada"><span>Celebração Privada</span></div>
+          <figcaption><span>IMG_063 · Ambiente</span><span>50mm f/2.2</span></figcaption>
+        </figure>
+        <figure class="portfolio-item" data-category="festivais" data-portfolio-item>
+          <div class="portfolio-placeholder f6" role="img" aria-label="III EITA"><span>III EITA</span></div>
+          <figcaption><span>IMG_072 · Bastidores</span><span>50mm f/1.8</span></figcaption>
+        </figure>
+        <figure class="portfolio-item" data-category="academico" data-portfolio-item>
+          <div class="portfolio-placeholder f7" role="img" aria-label="Sardinha Biba"><span>Sardinha Biba</span></div>
+          <figcaption><span>IMG_089 · Evento</span><span>35mm f/1.8</span></figcaption>
         </figure>
         <figure class="portfolio-item" data-category="retrato" data-portfolio-item>
-          <div class="portfolio-placeholder f5" role="img" aria-label="Retrato de família"><span>Família</span></div>
-          <figcaption><span>IMG_063</span><span>50mm f/2.2</span></figcaption>
+          <div class="portfolio-placeholder f8" role="img" aria-label="Retrato individual"><span>Retrato Editorial</span></div>
+          <figcaption><span>IMG_101 · Braga</span><span>85mm f/2.0</span></figcaption>
         </figure>
-        <figure class="portfolio-item" data-category="editorial" data-portfolio-item>
-          <div class="portfolio-placeholder f6" role="img" aria-label="Fotografia de produto"><span>Produto</span></div>
-          <figcaption><span>IMG_072</span><span>100mm f/4.0</span></figcaption>
-        </figure>
-        <figure class="portfolio-item" data-category="casamento" data-portfolio-item>
-          <div class="portfolio-placeholder f7" role="img" aria-label="Fotografia de casamento"><span>Casamento</span></div>
-          <figcaption><span>IMG_089</span><span>35mm f/1.8</span></figcaption>
-        </figure>
-        <figure class="portfolio-item" data-category="retrato" data-portfolio-item>
-          <div class="portfolio-placeholder f8" role="img" aria-label="Retrato"><span>Retrato</span></div>
-          <figcaption><span>IMG_101</span><span>85mm f/2.0</span></figcaption>
-        </figure>
-        <figure class="portfolio-item" data-category="evento" data-portfolio-item>
-          <div class="portfolio-placeholder f9" role="img" aria-label="Fotografia de evento"><span>Evento</span></div>
-          <figcaption><span>IMG_118</span><span>24mm f/4.0</span></figcaption>
+        <figure class="portfolio-item" data-category="academico" data-portfolio-item>
+          <div class="portfolio-placeholder f9" role="img" aria-label="Tas'ca Piela"><span>Tas'ca Piela</span></div>
+          <figcaption><span>IMG_118 · Serenata</span><span>24mm f/4.0</span></figcaption>
         </figure>
       </div>
     </section>
+</div>
 {% endblock %}

@@ -47,71 +47,141 @@ updateThemeButtonLabel();
 const bookingForm = document.querySelector('[data-availability-url]');
 if (bookingForm) {
   const dateInput = bookingForm.querySelector('[name="data_sessao"]');
-  const startInput = bookingForm.querySelector('[name="hora_inicio"]');
-  const endInput = bookingForm.querySelector('[name="hora_fim"]');
+  const startContainer = bookingForm.querySelector('[data-time-start]');
+  const endContainer = bookingForm.querySelector('[data-time-end]');
   const availabilityStatus = bookingForm.querySelector('#horarios-indisponiveis');
   let occupiedTimes = [];
-  let availabilityRequest;
+  let availabilityRequest = null;
+  let selectedStart = '';
 
   const today = new Date();
   dateInput.min = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
 
-  function validateBookingTime() {
-    const start = startInput.value;
-    const end = endInput.value;
-    let message = '';
+  const toMinutes = (value) => {
+    const [hour, minute] = value.split(':').map(Number);
+    return hour * 60 + minute;
+  };
+  const toTime = (minutes) =>
+    `${String(Math.floor(minutes / 60)).padStart(2, '0')}:${String(minutes % 60).padStart(2, '0')}`;
 
-    if (start && end && end <= start) {
-      message = 'A hora de fim tem de ser posterior à hora de início.';
-    } else if (start && end && occupiedTimes.some((slot) => start < slot.fim && end > slot.inicio)) {
-      message = 'O horário escolhido coincide com um período ocupado.';
+  function showTimePlaceholder(container, text) {
+    const placeholder = document.createElement('p');
+    placeholder.className = 'time-choice-placeholder';
+    placeholder.textContent = text;
+    container.replaceChildren(placeholder);
+  }
+
+  function addTimeChoice(container, name, value, unavailable) {
+    const wrapper = document.createElement('div');
+    wrapper.className = `time-chip ${unavailable ? 'is-occupied' : 'is-available'}`;
+    const radio = document.createElement('input');
+    radio.type = 'radio';
+    radio.name = name;
+    radio.value = value;
+    radio.id = `${name}-${value.replace(':', '-')}`;
+    radio.required = true;
+    radio.disabled = unavailable;
+    radio.setAttribute('aria-label', `${value}, ${unavailable ? 'ocupado' : 'disponível'}`);
+    const label = document.createElement('label');
+    label.htmlFor = radio.id;
+    label.textContent = value;
+    wrapper.append(radio, label);
+    container.append(wrapper);
+  }
+
+  function isUnavailable(start, end) {
+    return occupiedTimes.some((slot) =>
+      start < toMinutes(slot.fim) && end > toMinutes(slot.inicio)
+    );
+  }
+
+  function renderEndTimes() {
+    endContainer.replaceChildren();
+    if (!selectedStart) {
+      showTimePlaceholder(endContainer, 'Selecione primeiro uma hora de início.');
+      return;
     }
 
-    startInput.setCustomValidity(message);
-    endInput.setCustomValidity(message);
+    const start = toMinutes(selectedStart);
+    for (let end = start + 30; end <= 22 * 60; end += 30) {
+      const value = toTime(end);
+      addTimeChoice(endContainer, 'hora_fim', value, isUnavailable(start, end));
+    }
+  }
+
+  function renderStartTimes() {
+    startContainer.replaceChildren();
+    selectedStart = '';
+    renderEndTimes();
+    let hasAvailableStart = false;
+    for (let start = 8 * 60; start < 22 * 60; start += 30) {
+      const value = toTime(start);
+      const unavailable = isUnavailable(start, start + 30);
+      if (!unavailable) hasAvailableStart = true;
+      addTimeChoice(startContainer, 'hora_inicio', value, unavailable);
+    }
+    return hasAvailableStart;
   }
 
   async function loadUnavailableTimes() {
     availabilityRequest?.abort();
     occupiedTimes = [];
-    validateBookingTime();
+    selectedStart = '';
+    showTimePlaceholder(startContainer, 'A carregar horários…');
+    showTimePlaceholder(endContainer, 'Escolha primeiro uma hora de início.');
 
     if (!dateInput.value) {
       availabilityStatus.textContent = '';
+      showTimePlaceholder(startContainer, 'Selecione primeiro uma data.');
+      showTimePlaceholder(endContainer, 'Selecione primeiro uma data.');
       return;
     }
 
     availabilityRequest = new AbortController();
+    const currentRequest = availabilityRequest;
     availabilityStatus.textContent = 'A carregar horários…';
 
     try {
       const url = new URL(bookingForm.dataset.availabilityUrl, window.location.href);
       url.searchParams.set('data', dateInput.value);
-      const response = await fetch(url, { signal: availabilityRequest.signal });
+      const response = await fetch(url, { signal: currentRequest.signal });
       if (!response.ok) throw new Error('Não foi possível carregar os horários.');
 
       const data = await response.json();
       if (!Array.isArray(data.horarios) || data.horarios.some(
-        (slot) => typeof slot.inicio !== 'string' || typeof slot.fim !== 'string'
+        (slot) => typeof slot.inicio !== 'string'
+          || typeof slot.fim !== 'string'
+          || !/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(slot.inicio)
+          || !/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(slot.fim)
+          || slot.inicio >= slot.fim
       )) {
         throw new Error('Resposta de horários inválida.');
       }
 
+      if (currentRequest.signal.aborted) return;
       occupiedTimes = data.horarios;
-      availabilityStatus.textContent = occupiedTimes.length
-        ? `Indisponível: ${occupiedTimes.map((slot) => `${slot.inicio}–${slot.fim}`).join(', ')}`
-        : 'Sem horários ocupados neste dia.';
-      validateBookingTime();
+      const hasAvailableStart = renderStartTimes();
+      availabilityStatus.textContent = !hasAvailableStart
+        ? 'Não há horários livres para iniciar neste dia. Escolha outra data.'
+        : occupiedTimes.length
+          ? 'Os horários ocupados aparecem a vermelho e não podem ser selecionados.'
+          : 'Todos os horários estão livres para seleção.';
     } catch (error) {
-      if (error.name !== 'AbortError') {
+      if (error.name !== 'AbortError' && !currentRequest.signal.aborted) {
+        showTimePlaceholder(startContainer, 'Não foi possível carregar os horários.');
+        showTimePlaceholder(endContainer, 'Selecione outra data para tentar novamente.');
         availabilityStatus.textContent = 'Não foi possível carregar os horários.';
       }
     }
   }
 
   dateInput.addEventListener('change', loadUnavailableTimes);
-  startInput.addEventListener('input', validateBookingTime);
-  endInput.addEventListener('input', validateBookingTime);
+  startContainer.addEventListener('change', (event) => {
+    const selected = event.target;
+    if (!(selected instanceof HTMLInputElement) || selected.name !== 'hora_inicio') return;
+    selectedStart = selected.value;
+    renderEndTimes();
+  });
 }
 
 document.querySelectorAll('[data-year]').forEach((element) => {
