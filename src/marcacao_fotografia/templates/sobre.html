@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Conhece a Beatriz Vilaça — fotógrafa de retrato e casamento.">
+  <title>Sobre — Beatriz Vilaça</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,500&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body class="studio-home studio-about-page">
+  <a class="skip-link" href="#conteudo">Saltar para o conteúdo</a>
+  <header class="site-header" data-header>
+    <div class="header-inner">
+      <a class="brand studio-brand" href="{{ url_for('inicio') }}">beatriz vilaça<span class="dot">.</span></a>
+      <nav class="desktop-nav" aria-label="Navegação principal">
+        <a href="{{ url_for('portfolio') }}">Portefólio</a>
+        <a href="{{ url_for('servicos') }}">Serviços</a>
+        <a href="{{ url_for('sobre') }}" aria-current="page">Sobre</a>
+        <a href="{{ url_for('contacto') }}">Contacto</a>
+        <a class="button button--primary" href="{{ url_for('contacto') }}">Marcar sessão</a>
+      </nav>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-label="Abrir menu">
+        <span></span><span></span>
+      </button>
+    </div>
+    <div class="mobile-menu" aria-hidden="true" inert>
+      <nav aria-label="Navegação móvel">
+        <a href="{{ url_for('portfolio') }}">Portefólio</a>
+        <a href="{{ url_for('servicos') }}">Serviços</a>
+        <a href="{{ url_for('sobre') }}" aria-current="page">Sobre</a>
+        <a href="{{ url_for('contacto') }}">Contacto</a>
+        <a href="{{ url_for('contacto') }}">Marcar sessão</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo" class="page-about">
+    <section class="page-heading container" data-reveal>
+      <p class="overline">Sobre</p>
+      <h1>Fotografia com espaço para o inesperado.</h1>
+    </section>
+
+    <section class="container studio-about-layout" aria-label="Sobre Beatriz Vilaça">
+      <div class="studio-about-copy" data-reveal>
+        <p>Trabalho com luz natural sempre que possível e deixo espaço para o inesperado — é aí que normalmente está a melhor fotografia.</p>
+        <p>Comecei a fotografar casamentos de amigos há sete anos e nunca mais parei. Hoje divido o tempo entre sessões de retrato, cobertura de casamentos e trabalho editorial para pequenas marcas. Cada projeto começa com uma conversa sobre o que realmente importa registar — e acaba, espero, numa galeria de fotografias que reconhece.</p>
+
+        <div class="studio-about-stats" aria-label="Experiência">
+          <div class="studio-about-stat">
+            <strong>7</strong>
+            <span>anos de experiência</span>
+          </div>
+          <div class="studio-about-stat">
+            <strong>180+</strong>
+            <span>casamentos fotografados</span>
+          </div>
+          <div class="studio-about-stat">
+            <strong>4</strong>
+            <span>semanas até entrega</span>
+          </div>
+        </div>
+      </div>
+
+      <aside class="studio-gear" data-reveal>
+        <h2>Como trabalho</h2>
+        <dl>
+          <div><dt>Câmaras</dt><dd>2 corpos full-frame</dd></div>
+          <div><dt>Objetivas</dt><dd>24mm, 35mm, 50mm, 85mm</dd></div>
+          <div><dt>Edição</dt><dd>Cor natural, contraste suave</dd></div>
+          <div><dt>Entrega</dt><dd>Galeria online privada</dd></div>
+          <div><dt>Impressão</dt><dd>Álbuns e prints sob pedido</dd></div>
+          <div><dt>Área</dt><dd>Portugal continental, deslocações a combinar</dd></div>
+        </dl>
+        <a class="button button--secondary" href="{{ url_for('contacto') }}">Fala comigo sobre a tua sessão</a>
+      </aside>
+    </section>
+  </main>
+
+  <footer class="studio-footer">
+    <div class="container studio-footer-inner">
+      <span>© <span data-year>2026</span> Beatriz Vilaça Fotografia</span>
+      <button class="theme-toggle" id="themeBtn" data-theme-toggle type="button">modo escuro</button>
+      <a href="{{ url_for('contacto') }}">Faça a sua marcação</a>
+    </div>
+  </footer>
+  <script src="{{ url_for('static', filename='js/main.js') }}" defer></script>
+</body>
+</html>

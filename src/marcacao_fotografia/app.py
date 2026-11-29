@@ -45,11 +45,35 @@ def criar_app() -> Flask:
             session["_csrf_token"] = token
         return {"csrf_token": token}
 
+    @app.errorhandler(404)
+    def pagina_nao_encontrada(_erro):
+        return render_template("errors/404.html"), 404
+
+    @app.errorhandler(500)
+    def erro_interno(_erro):
+        return render_template("errors/500.html"), 500
+
     @app.route("/", methods=["GET"])
     def inicio():
+        return render_template("inicio.html")
+
+    @app.route("/portfolio", methods=["GET"])
+    def portfolio():
+        return render_template("portfolio.html")
+
+    @app.route("/servicos", methods=["GET"])
+    def servicos():
+        return render_template("servicos.html")
+
+    @app.route("/sobre", methods=["GET"])
+    def sobre():
+        return render_template("sobre.html")
+
+    @app.route("/contacto", methods=["GET"])
+    def contacto():
         servicos = obter_servicos()
         return render_template(
-            "inicio.html",
+            "contacto.html",
             tipos_evento=servicos.tipo_evento.listar_tipos_evento(),
         )
 
@@ -110,14 +134,14 @@ def criar_app() -> Flask:
                 "sucesso",
             )
             return render_template(
-                "inicio.html",
+                "contacto.html",
                 tipos_evento=servicos.tipo_evento.listar_tipos_evento(),
                 pedido_criado=pedido,
                 link_whatsapp=link_whatsapp,
             )
         except ValueError as error:
             flash(f"Erro ao submeter pedido: {error}", "erro")
-            return redirect(url_for("inicio"))
+            return redirect(url_for("contacto"))
 
     @app.route("/consultar", methods=["POST"])
     def consultar_pedido():
@@ -130,14 +154,14 @@ def criar_app() -> Flask:
             pedido = servicos.pedido.consultar_por_codigo(codigo)
             link_whatsapp = servicos.pedido.gerar_link_whatsapp(config.WHATSAPP_PHONE, pedido)
             return render_template(
-                "inicio.html",
+                "contacto.html",
                 tipos_evento=servicos.tipo_evento.listar_tipos_evento(),
                 pedido_consultado=pedido,
                 link_whatsapp=link_whatsapp,
             )
         except PedidoNaoEncontradoError as error:
             flash(str(error), "erro")
-            return redirect(url_for("inicio"))
+            return redirect(url_for("contacto"))
 
     @app.route("/cancelar/<codigo>", methods=["POST"])
     def cancelar_pedido(codigo):
@@ -150,7 +174,7 @@ def criar_app() -> Flask:
             flash(f"O pedido {codigo} foi cancelado com sucesso.", "sucesso")
         except (PedidoNaoEncontradoError, TransicaoEstadoInvalidaError) as error:
             flash(str(error), "erro")
-        return redirect(url_for("inicio"))
+        return redirect(url_for("contacto"))
 
     return app
 

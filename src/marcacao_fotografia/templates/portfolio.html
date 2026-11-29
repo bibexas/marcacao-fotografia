@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Portefólio de fotografia — casamentos, retratos, editorial e eventos.">
+  <title>Portefólio — Beatriz Vilaça</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,500&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body class="studio-home studio-portfolio">
+  <a class="skip-link" href="#conteudo">Saltar para o conteúdo</a>
+  <header class="site-header" data-header>
+    <div class="header-inner">
+      <a class="brand studio-brand" href="{{ url_for('inicio') }}">beatriz vilaça<span class="dot">.</span></a>
+      <nav class="desktop-nav" aria-label="Navegação principal">
+        <a href="{{ url_for('portfolio') }}" aria-current="page">Portefólio</a>
+        <a href="{{ url_for('servicos') }}">Serviços</a>
+        <a href="{{ url_for('sobre') }}">Sobre</a>
+        <a href="{{ url_for('contacto') }}">Contacto</a>
+        <a class="button button--primary" href="{{ url_for('contacto') }}">Marcar sessão</a>
+      </nav>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-label="Abrir menu">
+        <span></span><span></span>
+      </button>
+    </div>
+    <div class="mobile-menu" aria-hidden="true" inert>
+      <nav aria-label="Navegação móvel">
+        <a href="{{ url_for('portfolio') }}" aria-current="page">Portefólio</a>
+        <a href="{{ url_for('servicos') }}">Serviços</a>
+        <a href="{{ url_for('sobre') }}">Sobre</a>
+        <a href="{{ url_for('contacto') }}">Contacto</a>
+        <a href="{{ url_for('contacto') }}">Marcar sessão</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo" class="page-portfolio">
+    <section class="page-heading container" data-reveal>
+      <p class="overline">Portefólio</p>
+      <h1>Uma folha de contacto do trabalho recente.</h1>
+      <p>Uma seleção de casamentos, retratos, editoriais e eventos. Cada imagem pode ser substituída por uma fotografia da sessão correspondente.</p>
+    </section>
+
+    <section class="container studio-portfolio-content" aria-label="Trabalhos fotográficos">
+      <div class="portfolio-filters" role="group" aria-label="Filtrar fotografias" data-portfolio-filters>
+        <button class="is-active" type="button" data-filter="todos" aria-pressed="true">Todos</button>
+        <button type="button" data-filter="casamento" aria-pressed="false">Casamento</button>
+        <button type="button" data-filter="retrato" aria-pressed="false">Retrato</button>
+        <button type="button" data-filter="editorial" aria-pressed="false">Editorial</button>
+        <button type="button" data-filter="evento" aria-pressed="false">Evento</button>
+      </div>
+
+      <div class="portfolio-grid">
+        <figure class="portfolio-item" data-category="casamento" data-portfolio-item>
+          <div class="portfolio-placeholder f1" role="img" aria-label="Fotografia de casamento"><span>Casamento</span></div>
+          <figcaption><span>IMG_014</span><span>50mm f/1.8</span></figcaption>
+        </figure>
+        <figure class="portfolio-item" data-category="retrato" data-portfolio-item>
+          <div class="portfolio-placeholder f2" role="img" aria-label="Retrato"><span>Retrato</span></div>
+          <figcaption><span>IMG_027</span><span>85mm f/1.4</span></figcaption>
+        </figure>
+        <figure class="portfolio-item" data-category="editorial" data-portfolio-item>
+          <div class="portfolio-placeholder f3" role="img" aria-label="Fotografia editorial"><span>Editorial</span></div>
+          <figcaption><span>IMG_041</span><span>35mm f/2.0</span></figcaption>
+        </figure>
+        <figure class="portfolio-item" data-category="evento" data-portfolio-item>
+          <div class="portfolio-placeholder f4" role="img" aria-label="Fotografia de evento"><span>Evento</span></div>
+          <figcaption><span>IMG_058</span><span>24mm f/2.8</span></figcaption>
+        </figure>
+        <figure class="portfolio-item" data-category="retrato" data-portfolio-item>
+          <div class="portfolio-placeholder f5" role="img" aria-label="Retrato de família"><span>Família</span></div>
+          <figcaption><span>IMG_063</span><span>50mm f/2.2</span></figcaption>
+        </figure>
+        <figure class="portfolio-item" data-category="editorial" data-portfolio-item>
+          <div class="portfolio-placeholder f6" role="img" aria-label="Fotografia de produto"><span>Produto</span></div>
+          <figcaption><span>IMG_072</span><span>100mm f/4.0</span></figcaption>
+        </figure>
+        <figure class="portfolio-item" data-category="casamento" data-portfolio-item>
+          <div class="portfolio-placeholder f7" role="img" aria-label="Fotografia de casamento"><span>Casamento</span></div>
+          <figcaption><span>IMG_089</span><span>35mm f/1.8</span></figcaption>
+        </figure>
+        <figure class="portfolio-item" data-category="retrato" data-portfolio-item>
+          <div class="portfolio-placeholder f8" role="img" aria-label="Retrato"><span>Retrato</span></div>
+          <figcaption><span>IMG_101</span><span>85mm f/2.0</span></figcaption>
+        </figure>
+        <figure class="portfolio-item" data-category="evento" data-portfolio-item>
+          <div class="portfolio-placeholder f9" role="img" aria-label="Fotografia de evento"><span>Evento</span></div>
+          <figcaption><span>IMG_118</span><span>24mm f/4.0</span></figcaption>
+        </figure>
+      </div>
+    </section>
+  </main>
+
+  <footer class="studio-footer">
+    <div class="container studio-footer-inner">
+      <span>© <span data-year>2026</span> Beatriz Vilaça Fotografia</span>
+      <button class="theme-toggle" id="themeBtn" data-theme-toggle type="button">modo escuro</button>
+      <a href="{{ url_for('contacto') }}">Faça a sua marcação</a>
+    </div>
+  </footer>
+  <script src="{{ url_for('static', filename='js/main.js') }}" defer></script>
+</body>
+</html>

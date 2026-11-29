@@ -113,7 +113,11 @@ Por omissão, o Flask fica disponível em `http://127.0.0.1:5000`.
 
 Páginas principais:
 
-- `/` - formulário público e consulta de pedidos;
+- `/` - página inicial com portefólio e serviços;
+- `/portfolio` - grelha de trabalhos com filtros por categoria;
+- `/servicos` - pacotes, preços e extras;
+- `/sobre` - apresentação da fotógrafa e detalhes do trabalho;
+- `/contacto` - formulário público de marcação e consulta de pedidos;
 - `/login` - início de sessão administrativa;
 - `/admin/` - painel administrativo.
 

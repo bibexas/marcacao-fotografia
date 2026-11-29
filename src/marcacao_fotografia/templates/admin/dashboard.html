@@ -1,83 +1,101 @@
-<!doctype html>
-<html lang="pt">
+<!DOCTYPE html>
+<html lang="pt-PT">
 <head>
-	<meta charset="utf-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<title>Painel de administração</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Gestão dos pedidos de marcação de Beatriz Vilaça Fotografia.">
+  <title>Painel de administração — Beatriz Vilaça Fotografia</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,500&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
 </head>
-<body>
-	<header>
-		<h1>Painel de administração</h1>
-		<p>Administrador: {{ g.administrador.username }}</p>
-		<form method="post" action="{{ url_for('auth.logout') }}">
-            <input type="hidden" name="_csrf_token" value="{{ csrf_token }}">
-			<button type="submit">Terminar sessão</button>
-		</form>
-	</header>
+<body class="studio-home admin-page">
+  <a class="skip-link" href="#conteudo">Saltar para o conteúdo</a>
+  <header class="admin-header">
+    <div class="admin-header-inner">
+      <a class="admin-brand" href="{{ url_for('admin.painel') }}">Painel de administração</a>
+      <div class="admin-user">
+        <span>Administrador: {{ g.administrador.username }}</span>
+        <form method="post" action="{{ url_for('auth.logout') }}">
+          <input type="hidden" name="_csrf_token" value="{{ csrf_token }}">
+          <button class="button button--secondary" type="submit">Terminar sessão</button>
+        </form>
+      </div>
+    </div>
+  </header>
 
-	<main>
-		<h2>Pedidos</h2>
-        {% with messages = get_flashed_messages(with_categories=true) %}
-			{% if messages %}
-				<section aria-label="Mensagens">
-					{% for category, message in messages %}
-						<div class="alert alert-{{ category }}">{{ message }}</div>
-					{% endfor %}
-				</section>
-			{% endif %}
-		{% endwith %}
-		{% if pedidos %}
-			<table>
-				<thead>
-					<tr>
-						<th>Cliente</th>
-						<th>Email</th>
-						<th>Telefone</th>
-						<th>Tipo de evento</th>
-						<th>Data</th>
-						<th>Hora</th>
-						<th>Localização</th>
-						<th>Estado</th>
-                        <th>Código</th>
-						<th>Ações</th>
-					</tr>
-				</thead>
-				<tbody>
-					{% for p in pedidos %}
-						<tr>
-							<td>{{ p.cliente_nome }}</td>
-							<td>{{ p.cliente_email }}</td>
-							<td>{{ p.cliente_telefone }}</td>
-							<td>{{ p.tipo_evento }}</td>
-							<td>{{ p.data_sessao.strftime('%d/%m/%Y') }}</td>
-                            <td>{{ p.hora_inicio.strftime('%H:%M') }} – {{ p.hora_fim.strftime('%H:%M') }}</td>
-							<td>{{ p.localizacao }}</td>
-							<td>{{ p.estado }}</td>
-                            <td>{{ p.codigo_consulta }}</td>
-							<td>
-								{% set seguinte = proximos.get(p.estado) %}
-								{% if seguinte %}
-									<form method="post" action="{{ url_for('admin.alterar_estado_pedido', id_pedido=p.id_pedido) }}">
-										<input type="hidden" name="_csrf_token" value="{{ csrf_token }}">
-										<input type="hidden" name="estado" value="{{ seguinte }}">
-										<button type="submit">{{ rotulos[seguinte] }}</button>
-									</form>
-								{% endif %}
-								{% if p.estado in ("Pendente", "Confirmada") %}
-									<form method="post" action="{{ url_for('admin.alterar_estado_pedido', id_pedido=p.id_pedido) }}">
-										<input type="hidden" name="_csrf_token" value="{{ csrf_token }}">
-										<input type="hidden" name="estado" value="Cancelada">
-										<button type="submit">Cancelar</button>
-									</form>
-								{% endif %}
-							</td>
-						</tr>
-					{% endfor %}
-				</tbody>
-			</table>
-		{% else %}
-			<p>Não existem pedidos.</p>
-		{% endif %}
-	</main>
+  <main id="conteudo">
+    <div class="dashboard-wide">
+      <h1>Pedidos</h1>
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+          <div aria-label="Mensagens">
+            {% for category, message in messages %}
+              <p class="flash flash--{{ category }}" role="{{ 'alert' if category == 'erro' else 'status' }}">{{ message }}</p>
+            {% endfor %}
+          </div>
+        {% endif %}
+      {% endwith %}
+      {% if pedidos %}
+        <div class="table-wrap">
+          <table class="orders-table">
+            <caption>Pedidos de marcação</caption>
+            <thead>
+              <tr>
+                <th scope="col">Cliente</th>
+                <th scope="col">Email</th>
+                <th scope="col">Telefone</th>
+                <th scope="col">Tipo de evento</th>
+                <th scope="col">Data</th>
+                <th scope="col">Hora</th>
+                <th scope="col">Localização</th>
+                <th scope="col">Estado</th>
+                <th scope="col">Código</th>
+                <th scope="col">Ações</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for p in pedidos %}
+                <tr>
+                  <td data-label="Cliente">{{ p.cliente_nome }}</td>
+                  <td data-label="Email">{{ p.cliente_email }}</td>
+                  <td data-label="Telefone">{{ p.cliente_telefone }}</td>
+                  <td data-label="Tipo de evento">{{ p.tipo_evento }}</td>
+                  <td data-label="Data">{{ p.data_sessao.strftime('%d/%m/%Y') }}</td>
+                  <td data-label="Hora">{{ p.hora_inicio.strftime('%H:%M') }} – {{ p.hora_fim.strftime('%H:%M') }}</td>
+                  <td data-label="Localização">{{ p.localizacao }}</td>
+                  <td data-label="Estado">{{ p.estado }}</td>
+                  <td data-label="Código">{{ p.codigo_consulta }}</td>
+                  <td data-label="Ações">
+                    <div class="table-actions">
+                      {% set seguinte = proximos.get(p.estado) %}
+                      {% if seguinte %}
+                        <form method="post" action="{{ url_for('admin.alterar_estado_pedido', id_pedido=p.id_pedido) }}">
+                          <input type="hidden" name="_csrf_token" value="{{ csrf_token }}">
+                          <input type="hidden" name="estado" value="{{ seguinte }}">
+                          <button class="button button--secondary" type="submit" aria-label="{{ rotulos[seguinte] }} pedido {{ p.codigo_consulta }}">{{ rotulos[seguinte] }}</button>
+                        </form>
+                      {% endif %}
+                      {% if p.estado in ("Pendente", "Confirmada") %}
+                        <form method="post" action="{{ url_for('admin.alterar_estado_pedido', id_pedido=p.id_pedido) }}">
+                          <input type="hidden" name="_csrf_token" value="{{ csrf_token }}">
+                          <input type="hidden" name="estado" value="Cancelada">
+                          <button class="button button--danger" type="submit" aria-label="Cancelar pedido {{ p.codigo_consulta }}">Cancelar</button>
+                        </form>
+                      {% endif %}
+                    </div>
+                  </td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      {% else %}
+        <p>Não existem pedidos.</p>
+      {% endif %}
+    </div>
+  </main>
+  <script src="{{ url_for('static', filename='js/main.js') }}" defer></script>
 </body>
 </html>
