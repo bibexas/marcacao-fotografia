@@ -20,7 +20,7 @@ Para a minha equipa este sistema traz a vantagem de centralizar a gestão dos pe
 ├── scripts/
 │   └── create_admin.py            # Utilitário interativo para criar administradores
 ├── src/marcacao_fotografia/
-│   ├── app.py                     # Criação da aplicação e rotas públicas
+│   ├── app.py                     # Criação e configuração da aplicação Flask
 │   ├── config.py                  # Leitura das variáveis de ambiente
 │   ├── database.py                # Ligação PostgreSQL e inicialização do esquema
 │   ├── main.py                    # Exportação da aplicação Flask
@@ -35,7 +35,7 @@ Para a minha equipa este sistema traz a vantagem de centralizar a gestão dos pe
 │       ├── decorators.py          # Proteção das rotas administrativas
 │       ├── seguranca.py           # Validação CSRF e limite de requisições
 │       ├── servicos.py            # Construção dos serviços e gestão da ligação
-│       └── inicio.py              # Blueprint adicional da página inicial
+│       └── publico.py             # Rotas públicas: páginas, marcação, consulta e cancelamento
 ├── pyproject.toml                 # Metadados e dependências do pacote
 └── requirements.txt               # Dependências fixadas
 ```
@@ -129,4 +129,4 @@ Com o pacote instalado no ambiente virtual:
 python -m unittest discover -s src/marcacao_fotografia/tests -t src
 ```
 
-Os testes cobrem autenticação, domínio, base de dados, repositórios e serviços. Os testes da base de dados usam mocks e não alteram diretamente a base configurada.
+Os testes cobrem domínio, serviços, repositórios, autenticação, base de dados e rotas web (formulário, consulta, cancelamento, login e painel). Todos usam mocks: não é preciso ter o PostgreSQL a correr e a base de dados configurada nunca é alterada.

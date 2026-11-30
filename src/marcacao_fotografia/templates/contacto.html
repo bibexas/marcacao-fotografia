@@ -24,7 +24,7 @@
             <strong class="request-code">{{ pedido_criado.codigo_consulta }}</strong>
             <p>Guarde este código para acompanhar o estado do pedido.</p>
             <div class="request-actions">
-              <a class="button button--secondary" href="{{ url_for('consultar_pedido', codigo=pedido_criado.codigo_consulta) }}">Consultar o estado do pedido</a>
+              <a class="button button--secondary" href="{{ url_for('publico.consultar_pedido', codigo=pedido_criado.codigo_consulta) }}">Consultar o estado do pedido</a>
               {% if link_whatsapp %}
                 <a class="button button--secondary" href="{{ link_whatsapp }}" target="_blank" rel="noopener noreferrer">Continuar pelo WhatsApp</a>
               {% endif %}
@@ -37,20 +37,20 @@
         </noscript>
 
         <form id="formulario" class="studio-booking-form" method="post"
-              action="{{ url_for('submeter_pedido') }}"
-              data-availability-url="{{ url_for('horarios_indisponiveis') }}">
+              action="{{ url_for('publico.submeter_pedido') }}"
+              data-availability-url="{{ url_for('publico.horarios_indisponiveis') }}">
           <fieldset class="form-panel">
             <legend>Dados da sessão</legend>
             <input type="hidden" name="_csrf_token" value="{{ csrf_token }}">
             <div class="form-grid">
               <label>Nome
-                <input name="nome" autocomplete="name" required>
+                <input name="nome" autocomplete="name" maxlength="100" required>
               </label>
               <label>Email
-                <input name="email" type="email" autocomplete="email" required>
+                <input name="email" type="email" autocomplete="email" maxlength="100" required>
               </label>
               <label>Telefone
-                <input name="telefone" type="tel" autocomplete="tel" required>
+                <input name="telefone" type="tel" autocomplete="tel" maxlength="25" required>
               </label>
               <label>Tipo de evento
                 <select name="id_tipo" required>
@@ -77,10 +77,10 @@
                 </div>
               </fieldset>
               <label class="field-full">Localização
-                <input name="localizacao" required>
+                <input name="localizacao" maxlength="200" required>
               </label>
               <label class="field-full">Observações
-                <textarea name="observacoes"></textarea>
+                <textarea name="observacoes" maxlength="1000"></textarea>
               </label>
             </div>
             <div class="booking-submit">

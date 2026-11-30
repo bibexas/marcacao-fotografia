@@ -1,36 +1,33 @@
-from dataclasses import replace
 from datetime import date, time
 import secrets
 from urllib.parse import quote
 
-from marcacao_fotografia.domain.pedido import Pedido, EstadoPedido
+from marcacao_fotografia.domain.estado_pedido import EstadoPedido
+from marcacao_fotografia.domain.pedido import (
+    TAMANHO_CODIGO,
+    HorarioIndisponivelError,
+    Pedido,
+    TransicaoEstadoInvalidaError,
+)
 from marcacao_fotografia.repositories.pedido_repository import PedidoRepository
 from marcacao_fotografia.repositories.cliente_repository import ClienteRepository
 from marcacao_fotografia.repositories.tipo_evento_repository import TipoEventoRepository
+
+__all__ = [
+    "HorarioIndisponivelError",
+    "PedidoNaoEncontradoError",
+    "PedidoService",
+    "TransicaoEstadoInvalidaError",
+]
 
 
 class PedidoNaoEncontradoError(ValueError):
     pass
 
 
-class HorarioIndisponivelError(ValueError):
-    pass
-
-
-class TransicaoEstadoInvalidaError(ValueError):
-    pass
-
-
 class PedidoService:
     ALFABETO_CODIGO = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"
-    TAMANHO_CODIGO = 12
-    ORDEM_ESTADOS = [
-        EstadoPedido.PENDENTE,
-        EstadoPedido.CONFIRMADA,
-        EstadoPedido.REALIZADA,
-        EstadoPedido.EM_TRATAMENTO,
-        EstadoPedido.ENTREGUE,
-    ]
+    TAMANHO_CODIGO = TAMANHO_CODIGO
 
     def __init__(
         self,
@@ -94,14 +91,15 @@ class PedidoService:
 
     # Consultar um pedido pelo código
     def consultar_por_codigo(self, codigo_consulta: str) -> Pedido:
-        pedido = self.pedido_repo.procurar_codigo(codigo_consulta.strip().upper())
+        codigo_limpo = codigo_consulta.strip().upper()
+        if len(codigo_limpo) != self.TAMANHO_CODIGO:
+            raise PedidoNaoEncontradoError(
+                f"O código de consulta deve ter exatamente {self.TAMANHO_CODIGO} caracteres."
+            )
+        pedido = self.pedido_repo.procurar_codigo(codigo_limpo)
         if not pedido:
             raise PedidoNaoEncontradoError(f"Pedido com código '{codigo_consulta}' não encontrado.")
         return pedido
-
-    # Listar todos os pedidos
-    def listar_pedidos(self) -> list[Pedido]:
-        return self.pedido_repo.listar_todos()
 
     # Listar os pedidos com os dados do cliente, para o painel da equipa
     def listar_pedidos_com_detalhes(self) -> list[dict]:
@@ -112,18 +110,10 @@ class PedidoService:
         pedidos_confirmados = self.pedido_repo.listar_confirmados_por_data(data_sessao)
         return [(p.hora_inicio, p.hora_fim) for p in pedidos_confirmados]
 
-    # Cancelar um pedido enquanto cliente (apenas se estiver pendente)
+    # Cancelar um pedido enquanto cliente (a regra está no domínio)
     def cancelar_pelo_cliente(self, codigo_consulta: str) -> Pedido:
         pedido = self.consultar_por_codigo(codigo_consulta)
-
-        if pedido.estado != EstadoPedido.PENDENTE:
-            raise TransicaoEstadoInvalidaError(
-                "Não é possível cancelar online porque o pedido já foi confirmado ou processado. "
-                "Por favor, contacte a equipa diretamente."
-            )
-
-        pedido_cancelado = replace(pedido, estado=EstadoPedido.CANCELADA)
-        return self.pedido_repo.atualizar(pedido_cancelado)
+        return self.pedido_repo.atualizar(pedido.cancelar_pelo_cliente())
 
     # Alterar o estado de um pedido (para uso interno da equipa)
     def alterar_estado_equipa(self, id_pedido: int, novo_estado: EstadoPedido) -> Pedido:
@@ -131,36 +121,15 @@ class PedidoService:
         if not pedido:
             raise PedidoNaoEncontradoError(f"Pedido com ID {id_pedido} não encontrado.")
 
-        if novo_estado == EstadoPedido.CANCELADA:
-            if pedido.estado not in (EstadoPedido.PENDENTE, EstadoPedido.CONFIRMADA):
-                raise TransicaoEstadoInvalidaError(
-                    f"Não é possível cancelar um pedido no estado '{pedido.estado.value}'."
-                )
-            pedido_cancelado = replace(pedido, estado=EstadoPedido.CANCELADA)
-            return self.pedido_repo.atualizar(pedido_cancelado)
+        pedido_atualizado = pedido.transitar_para(novo_estado)
 
-        if pedido.estado not in self.ORDEM_ESTADOS or novo_estado not in self.ORDEM_ESTADOS:
-            raise TransicaoEstadoInvalidaError(
-                f"Transição inválida de '{pedido.estado.value}' para '{novo_estado.value}'."
+        if novo_estado == EstadoPedido.CONFIRMADA and self.pedido_repo.existe_sobreposicao(
+            pedido.data_sessao, pedido.hora_inicio, pedido.hora_fim, ignorar_id=pedido.id_pedido
+        ):
+            raise HorarioIndisponivelError(
+                "Não é possível confirmar: já existe outro pedido confirmado neste horário."
             )
 
-        idx_atual = self.ORDEM_ESTADOS.index(pedido.estado)
-        idx_novo = self.ORDEM_ESTADOS.index(novo_estado)
-
-        if idx_novo != idx_atual + 1:
-            raise TransicaoEstadoInvalidaError(
-                f"O estado deve seguir a ordem sequencial. Não pode passar de '{pedido.estado.value}' para '{novo_estado.value}'."
-            )
-
-        if novo_estado == EstadoPedido.CONFIRMADA:
-            if self.pedido_repo.existe_sobreposicao(
-                pedido.data_sessao, pedido.hora_inicio, pedido.hora_fim, ignorar_id=pedido.id_pedido
-            ):
-                raise HorarioIndisponivelError(
-                    "Não é possível confirmar: já existe outro pedido confirmado neste horário."
-                )
-
-        pedido_atualizado = replace(pedido, estado=novo_estado)
         return self.pedido_repo.atualizar(pedido_atualizado)
 
     # Gerar um link para o WhatsApp com uma mensagem pré-preenchida

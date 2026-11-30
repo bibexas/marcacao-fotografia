@@ -38,7 +38,7 @@ class TestPedidoService(unittest.TestCase):
 
         self.assertEqual(pedido.estado, EstadoPedido.PENDENTE)
         self.assertEqual(pedido.duracao, 60)
-        self.assertEqual(len(pedido.codigo_consulta), 12)
+        self.assertEqual(len(pedido.codigo_consulta), 8)
         self.pedido_repo.guardar_pedido.assert_called_once()
 
     def test_criar_pedido_rejeita_data_passada(self):

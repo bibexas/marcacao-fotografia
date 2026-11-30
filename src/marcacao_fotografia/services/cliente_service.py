@@ -40,4 +40,12 @@ class ClienteService:
             raise ClienteNaoEncontradoError(f"Cliente com o email '{email}' não foi encontrado.")
         return cliente
 
-    
+    # Reutilizar o cliente com este email ou criar um novo (RF01)
+    # Os dados de um cliente existente não são alterados a partir do formulário
+    # público, para que ninguém consiga mudar o contacto de outra pessoa
+    # sabendo apenas o email.
+    def obter_ou_criar_cliente(self, nome: str, email: str, telefone: str) -> Cliente:
+        cliente = self.cliente_repo.procurar_email(email.strip())
+        if cliente:
+            return cliente
+        return self.criar_cliente(nome, email, telefone)

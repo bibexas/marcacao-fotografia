@@ -10,12 +10,16 @@ from marcacao_fotografia.services.cliente_service import ClienteService
 from marcacao_fotografia.services.pedido_service import PedidoService
 from marcacao_fotografia.services.tipo_evento_service import TipoEventoService
 
+# Criar as tabelas na primeira utilização da base de dados
+def garantir_bd_iniciada():
+    if not current_app.extensions.get("database_initialized"):
+        iniciar_bd()
+        current_app.extensions["database_initialized"] = True
+
+
 def obter_servicos():
     if "servicos" not in g:
-        if not current_app.extensions.get("database_initialized"):
-            iniciar_bd()
-            current_app.extensions["database_initialized"] = True
-
+        garantir_bd_iniciada()
         conexao = obter_conexao()
         cliente_repo = ClienteRepository(conexao)
         tipo_evento_repo = TipoEventoRepository(conexao)

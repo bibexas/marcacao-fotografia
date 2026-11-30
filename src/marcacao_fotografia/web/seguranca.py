@@ -1,6 +1,7 @@
 import hmac
 from flask import session, request, abort
 from marcacao_fotografia.database import obter_conexao
+from marcacao_fotografia.web.servicos import garantir_bd_iniciada
 
 
 def validar_csrf() -> None:
@@ -14,6 +15,7 @@ def validar_csrf() -> None:
             abort(400, description="Token CSRF inválido ou ausente.")
 
 def permitir_requisicao(nome_rota: str, limite: int) -> bool:
+    garantir_bd_iniciada()
     conexao = obter_conexao()
     try:
         with conexao.cursor() as cursor:

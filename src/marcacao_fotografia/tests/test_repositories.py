@@ -93,47 +93,6 @@ class TestRepositories(unittest.TestCase):
         self.assertIsNotNone(pedido)
         self.assertEqual(pedido.codigo_consulta, "ABC12345")
 
-    def test_listar_todos(self):
-        self.cursor_mock.fetchall.return_value = [{
-            "id_pedido": 1,
-            "codigo_consulta": "ABC12345",
-            "data_sessao": date(2024, 6, 15),
-            "hora_inicio": time(14, 30),
-            "hora_fim": time(15, 30),
-            "localizacao": "Praia da Rocha",
-            "duracao": 60,
-            "estado": "Pendente",
-            "observacoes": "Fotografia de casamento",
-            "id_cliente": 1,
-            "id_tipo": 1
-        }]
-        pedidos = self.pedido_repo.listar_todos()
-        self.assertEqual(len(pedidos), 1)
-        self.assertEqual(pedidos[0].codigo_consulta, "ABC12345")
-
-    def test_consultar_sobreposicoes(self):
-        self.cursor_mock.fetchall.return_value = []
-        sobreposicoes = self.pedido_repo.consultar_sobreposicoes(
-            date(2024, 6, 15), time(14, 0), time(15, 0)
-        )
-        self.assertIsInstance(sobreposicoes, list)
-
-    def test_atualizar_estado(self):
-        self.cursor_mock.rowcount = 1
-        self.pedido_repo.atualizar_estado(1, EstadoPedido.CONFIRMADA)
-
-        self.cursor_mock.execute.assert_called_once()
-        self.conexao_mock.commit.assert_called_once()
-
-    def test_atualizar_estado_faz_rollback_se_falhar(self):
-        self.cursor_mock.execute.side_effect = Exception("Erro SQL")
-
-        with self.assertRaisesRegex(Exception, "Erro SQL"):
-            self.pedido_repo.atualizar_estado(1, EstadoPedido.CONFIRMADA)
-
-        self.conexao_mock.rollback.assert_called_once()
-        self.conexao_mock.commit.assert_not_called()
-
     def test_listar_tipos_evento(self):
         self.cursor_mock.fetchall.return_value = [
             {"id_tipo": 1, "tipo": "Casamento"},

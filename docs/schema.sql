@@ -2,7 +2,7 @@ CREATE TABLE IF NOT EXISTS cliente (
     id_cliente SERIAL PRIMARY KEY,
     nome VARCHAR(100) NOT NULL,
     email VARCHAR(100) NOT NULL UNIQUE,
-    telefone VARCHAR(15) NOT NULL
+    telefone VARCHAR(20) NOT NULL
 );
 
 CREATE TABLE IF NOT EXISTS tipo_evento (
@@ -18,7 +18,7 @@ CREATE TABLE IF NOT EXISTS administrador (
 
 CREATE TABLE IF NOT EXISTS pedido (
     id_pedido SERIAL PRIMARY KEY,
-    codigo_consulta VARCHAR(12) UNIQUE NOT NULL,
+    codigo_consulta VARCHAR(8) UNIQUE NOT NULL,
     data_sessao DATE NOT NULL,
     hora_inicio TIME NOT NULL,
     hora_fim TIME NOT NULL,
@@ -31,9 +31,6 @@ CREATE TABLE IF NOT EXISTS pedido (
     CONSTRAINT chk_hora CHECK (hora_inicio < hora_fim),
     CONSTRAINT chk_pedido_estado CHECK (estado IN ('Pendente', 'Confirmada', 'Realizada', 'Em Tratamento', 'Entregue', 'Cancelada'))
 );
-
-ALTER TABLE pedido
-    ALTER COLUMN codigo_consulta TYPE VARCHAR(12);
 
 CREATE TABLE IF NOT EXISTS limite_requisicao (
     chave VARCHAR(255) NOT NULL,

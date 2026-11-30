@@ -8,8 +8,8 @@
         <h1>Um eternizar de memórias.</h1>
         <p class="studio-intro">Sou a Beatriz Vilaça e o meu trabalho passa por captar a energia real de cada momento — de festivais de música e serenatas noturnas a retratos pensados ao detalhe. Cada cobertura é preparada à medida do ambiente e das pessoas à frente da câmara.</p>
         <div class="studio-actions">
-          <a class="button button--primary" href="{{ url_for('contacto') }}">Marcar uma sessão</a>
-          <a class="button button--secondary" href="{{ url_for('portfolio') }}">Ver portefólio</a>
+          <a class="button button--primary" href="{{ url_for('publico.contacto') }}">Marcar uma sessão</a>
+          <a class="button button--secondary" href="{{ url_for('publico.portfolio') }}">Ver portefólio</a>
         </div>
       </div>
       <div class="studio-mark" aria-hidden="true" data-reveal>
@@ -33,7 +33,7 @@
       <div class="container">
         <div class="studio-section-head" data-reveal>
           <h2>Trabalhos recentes</h2>
-          <a class="section-link" href="{{ url_for('portfolio') }}">Ver portefólio completo</a>
+          <a class="section-link" href="{{ url_for('publico.portfolio') }}">Ver portefólio completo</a>
         </div>
         <div class="studio-sheet" data-reveal>
           <article class="studio-frame">
@@ -56,7 +56,7 @@
       <div class="container">
         <div class="studio-section-head" data-reveal>
           <h2>Serviços</h2>
-          <a class="section-link" href="{{ url_for('servicos') }}">Ver serviços e preços</a>
+          <a class="section-link" href="{{ url_for('publico.servicos') }}">Ver serviços e preços</a>
         </div>
         <div class="studio-plans" data-reveal>
           <article class="studio-plan">

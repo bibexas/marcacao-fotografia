@@ -61,7 +61,7 @@ class TestDomain(unittest.TestCase):
         )
         self.assertEqual(pedido.codigo_consulta, "ABC12345")
         self.assertEqual(pedido.duracao, 120)
-        self.assertTrue(pedido.cliente_cancelar())
+        self.assertTrue(pedido.pode_ser_cancelado_pelo_cliente())
 
     def test_rejeitar_pedido_com_hora_fim_antes_hora_inicio(self):
         with self.assertRaisesRegex(DadosPedidoInvalidos, "A hora de fim deve ser posterior à hora de início"):
@@ -79,10 +79,25 @@ class TestDomain(unittest.TestCase):
             )
 
     def test_rejeitar_codigo_consulta_invalido(self):
-        with self.assertRaisesRegex(DadosPedidoInvalidos, "entre 8 e 12 caracteres"):
+        with self.assertRaisesRegex(DadosPedidoInvalidos, "exatamente 8 caracteres"):
             Pedido(
                 id_pedido=None,
                 codigo_consulta="ABC1234",
+                data_sessao=date(2024, 6, 15),
+                hora_inicio=time(10, 0),
+                hora_fim=time(12, 0),
+                localizacao="Estúdio Fotográfico",
+                estado=EstadoPedido.PENDENTE,
+                observacoes=None,
+                id_cliente=1,
+                id_tipo=1,
+            )
+
+    def test_rejeitar_codigo_consulta_com_mais_de_8_caracteres(self):
+        with self.assertRaisesRegex(DadosPedidoInvalidos, "exatamente 8 caracteres"):
+            Pedido(
+                id_pedido=None,
+                codigo_consulta="ABC123456",
                 data_sessao=date(2024, 6, 15),
                 hora_inicio=time(10, 0),
                 hora_fim=time(12, 0),
@@ -106,8 +121,8 @@ class TestDomain(unittest.TestCase):
             id_cliente=1,
             id_tipo=1,
         )
-        self.assertTrue(pedido.cliente_cancelar())
-        self.assertTrue(pedido.equipa_cancelar())
+        self.assertTrue(pedido.pode_ser_cancelado_pelo_cliente())
+        self.assertTrue(pedido.pode_ser_cancelado_pela_equipa())
 
         pedido_confirmado = Pedido(
             id_pedido=2,
@@ -121,8 +136,8 @@ class TestDomain(unittest.TestCase):
             id_cliente=2,
             id_tipo=2,
         )
-        self.assertFalse(pedido_confirmado.cliente_cancelar())
-        self.assertTrue(pedido_confirmado.equipa_cancelar())
+        self.assertFalse(pedido_confirmado.pode_ser_cancelado_pelo_cliente())
+        self.assertTrue(pedido_confirmado.pode_ser_cancelado_pela_equipa())
 
     def test_username_vazio_rejeitado(self):
         with self.assertRaisesRegex(DadosAdministradorInvalidos, "não pode estar vazio"):

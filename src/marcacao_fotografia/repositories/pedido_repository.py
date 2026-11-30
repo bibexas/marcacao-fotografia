@@ -1,5 +1,8 @@
-from marcacao_fotografia.domain.pedido import Pedido
+from dataclasses import replace
+
+from marcacao_fotografia.domain.pedido import HorarioIndisponivelError, Pedido
 from marcacao_fotografia.domain.estado_pedido import EstadoPedido
+
 
 class PedidoRepository:
 
@@ -22,6 +25,40 @@ class PedidoRepository:
             id_tipo=linha["id_tipo"],
         )
 
+    # Consulta única de sobreposição com pedidos confirmados (RF12.3, RF14, RF17)
+    @staticmethod
+    def _procurar_sobreposicao(cursor, data_sessao, hora_inicio, hora_fim, ignorar_id=None) -> bool:
+        query = """
+        SELECT 1 FROM pedido
+        WHERE data_sessao = %s
+            AND estado = %s
+            AND hora_inicio < %s
+            AND hora_fim > %s
+        """
+        parametros = [data_sessao, EstadoPedido.CONFIRMADA.value, hora_fim, hora_inicio]
+        if ignorar_id is not None:
+            query += " AND id_pedido <> %s"
+            parametros.append(ignorar_id)
+        query += " LIMIT 1"
+        cursor.execute(query, tuple(parametros))
+        return cursor.fetchone() is not None
+
+    # Bloquear a data até ao fim da transação, para que duas confirmações
+    # simultâneas no mesmo dia não passem ambas na verificação (RNF02)
+    @staticmethod
+    def _bloquear_data(cursor, data_sessao) -> None:
+        cursor.execute("SELECT pg_advisory_xact_lock(hashtext(%s))", (data_sessao.isoformat(),))
+
+    # Garantir que um pedido confirmado não se sobrepõe a outro
+    def _validar_confirmacao(self, cursor, pedido: Pedido) -> None:
+        if pedido.estado != EstadoPedido.CONFIRMADA:
+            return
+        self._bloquear_data(cursor, pedido.data_sessao)
+        if self._procurar_sobreposicao(
+            cursor, pedido.data_sessao, pedido.hora_inicio, pedido.hora_fim, pedido.id_pedido
+        ):
+            raise HorarioIndisponivelError("Já existe outro pedido confirmado neste horário.")
+
     # Guardar um pedido na base de dados
     def guardar_pedido(self, pedido: Pedido) -> Pedido:
         query = """
@@ -31,6 +68,7 @@ class PedidoRepository:
         """
         try:
             with self.conexao.cursor() as cursor:
+                self._validar_confirmacao(cursor, pedido)
                 cursor.execute(
                     query,
                     (
@@ -46,26 +84,13 @@ class PedidoRepository:
                         pedido.id_tipo,
                     ),
                 )
-                resultado = cursor.fetchone()
-                novo_id = resultado["id_pedido"]
+                novo_id = cursor.fetchone()["id_pedido"]
             self.conexao.commit()
         except Exception:
             self.conexao.rollback()
             raise
 
-        return Pedido(
-            id_pedido=novo_id,
-            codigo_consulta=pedido.codigo_consulta,
-            data_sessao=pedido.data_sessao,
-            hora_inicio=pedido.hora_inicio,
-            hora_fim=pedido.hora_fim,
-            localizacao=pedido.localizacao,
-            duracao=pedido.duracao,
-            estado=pedido.estado,
-            observacoes=pedido.observacoes,
-            id_cliente=pedido.id_cliente,
-            id_tipo=pedido.id_tipo,
-        )
+        return replace(pedido, id_pedido=novo_id)
 
     # Procurar um pedido pelo código de consulta
     def procurar_codigo(self, codigo_consulta: str) -> Pedido | None:
@@ -88,15 +113,6 @@ class PedidoRepository:
             return None
 
         return self.linha_para_pedido(linha)
-
-    # Listar todos os pedidos
-    def listar_todos(self) -> list[Pedido]:
-        query = "SELECT * FROM pedido"
-        with self.conexao.cursor() as cursor:
-            cursor.execute(query)
-            linhas = cursor.fetchall()
-
-        return [self.linha_para_pedido(linha) for linha in linhas]
 
     # Listar todos os pedidos com os dados do cliente e do tipo de evento
     def listar_com_detalhes(self) -> list[dict]:
@@ -123,30 +139,7 @@ class PedidoRepository:
             cursor.execute(query)
             return cursor.fetchall()
 
-    # Consultar sobreposições de pedidos
-    def consultar_sobreposicoes(self, data_sessao, hora_inicio, hora_fim) -> list[Pedido]:
-        query = """
-        SELECT * FROM pedido
-        WHERE data_sessao = %s
-            AND estado = %s
-            AND hora_inicio < %s
-            AND hora_fim > %s
-        """
-        with self.conexao.cursor() as cursor:
-            cursor.execute(
-                query,
-                (
-                    data_sessao,
-                    EstadoPedido.CONFIRMADA.value,                
-                    hora_fim,
-                    hora_inicio,
-                ),
-            )
-            linhas = cursor.fetchall()
-
-        return [self.linha_para_pedido(linha) for linha in linhas]
-
-    # Verificar se existe sobreposição de pedidos
+    # Verificar se existe sobreposição com pedidos confirmados
     def existe_sobreposicao(
         self,
         data_sessao,
@@ -154,27 +147,8 @@ class PedidoRepository:
         hora_fim,
         ignorar_id: int | None = None,
     ) -> bool:
-        query = """
-        SELECT 1 FROM pedido
-        WHERE data_sessao = %s
-            AND estado = %s
-            AND hora_inicio < %s
-            AND hora_fim > %s
-        """
-        parametros = [
-            data_sessao,
-            EstadoPedido.CONFIRMADA.value,
-            hora_fim,
-            hora_inicio,
-        ]
-        if ignorar_id is not None:
-            query += " AND id_pedido <> %s"
-            parametros.append(ignorar_id)
-
-        query += " LIMIT 1"
         with self.conexao.cursor() as cursor:
-            cursor.execute(query, tuple(parametros))
-            return cursor.fetchone() is not None
+            return self._procurar_sobreposicao(cursor, data_sessao, hora_inicio, hora_fim, ignorar_id)
 
     # Listar todos os pedidos confirmados por data
     def listar_confirmados_por_data(self, data_sessao) -> list[Pedido]:
@@ -200,6 +174,7 @@ class PedidoRepository:
         """
         try:
             with self.conexao.cursor() as cursor:
+                self._validar_confirmacao(cursor, pedido)
                 cursor.execute(
                     query,
                     (
@@ -222,18 +197,3 @@ class PedidoRepository:
             self.conexao.rollback()
             raise
         return pedido
-
-    # Atualizar o estado de um pedido na base de dados
-    def atualizar_estado(self, id_pedido: int, novo_estado: EstadoPedido) -> None:
-        query = "UPDATE pedido SET estado = %s WHERE id_pedido = %s"
-        try:
-            with self.conexao.cursor() as cursor:
-                cursor.execute(query, (novo_estado.value, id_pedido))
-                if cursor.rowcount != 1:
-                    raise ValueError(f"Pedido com ID {id_pedido} não encontrado.")
-            self.conexao.commit()
-        except Exception:
-            self.conexao.rollback()
-            raise
-
-    

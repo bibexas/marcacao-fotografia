@@ -18,12 +18,12 @@
       {% endfor %}
     {% endwith %}
 
-    <form class="consult-form" method="post" action="{{ url_for('consultar_pedido') }}">
+    <form class="consult-form" method="post" action="{{ url_for('publico.consultar_pedido') }}">
       <input type="hidden" name="_csrf_token" value="{{ csrf_token }}">
       <label for="codigo-consulta">Código de consulta</label>
       <div class="consult-form-controls">
         <input id="codigo-consulta" name="codigo_consulta" value="{{ codigo_consulta|default('') }}"
-               maxlength="12" autocomplete="off" autocapitalize="characters" required>
+               minlength="8" maxlength="8" autocomplete="off" autocapitalize="characters" required>
         <button class="button button--primary" type="submit">Consultar</button>
       </div>
     </form>
@@ -37,7 +37,7 @@
             <a class="button button--secondary" href="{{ link_whatsapp }}" target="_blank" rel="noopener noreferrer">Falar sobre o pedido pelo WhatsApp</a>
           {% endif %}
           {% if pedido_consultado.estado.value == "Pendente" %}
-            <form class="cancel-form" method="post" action="{{ url_for('cancelar_pedido', codigo=pedido_consultado.codigo_consulta) }}">
+            <form class="cancel-form" method="post" action="{{ url_for('publico.cancelar_pedido', codigo=pedido_consultado.codigo_consulta) }}">
               <input type="hidden" name="_csrf_token" value="{{ csrf_token }}">
               <button class="button button--danger" type="submit">Cancelar pedido</button>
             </form>

@@ -14,13 +14,13 @@
   <a class="skip-link" href="#conteudo">Saltar para o conteúdo</a>
   <header class="site-header" data-header>
     <div class="header-inner">
-      <a class="brand studio-brand" href="{{ url_for('inicio') }}">beatriz vilaça<span class="dot">.</span></a>
+      <a class="brand studio-brand" href="{{ url_for('publico.inicio') }}">beatriz vilaça<span class="dot">.</span></a>
       <nav class="desktop-nav" aria-label="Navegação principal">
-        <a href="{{ url_for('portfolio') }}"{% if active_page|default('') == 'portfolio' %} aria-current="page"{% endif %}>Portefólio</a>
-        <a href="{{ url_for('servicos') }}"{% if active_page|default('') == 'servicos' %} aria-current="page"{% endif %}>Serviços</a>
-        <a href="{{ url_for('sobre') }}"{% if active_page|default('') == 'sobre' %} aria-current="page"{% endif %}>Sobre</a>
-        <a href="{{ url_for('consultar_pedido') }}"{% if active_page|default('') == 'consultar' %} aria-current="page"{% endif %}>Consultar pedido</a>
-        <a class="button button--primary" href="{{ url_for('contacto') }}"{% if active_page|default('') == 'contacto' %} aria-current="page"{% endif %}>Marcar sessão</a>
+        <a href="{{ url_for('publico.portfolio') }}"{% if active_page|default('') == 'portfolio' %} aria-current="page"{% endif %}>Portefólio</a>
+        <a href="{{ url_for('publico.servicos') }}"{% if active_page|default('') == 'servicos' %} aria-current="page"{% endif %}>Serviços</a>
+        <a href="{{ url_for('publico.sobre') }}"{% if active_page|default('') == 'sobre' %} aria-current="page"{% endif %}>Sobre</a>
+        <a href="{{ url_for('publico.consultar_pedido') }}"{% if active_page|default('') == 'consultar' %} aria-current="page"{% endif %}>Consultar pedido</a>
+        <a class="button button--primary" href="{{ url_for('publico.contacto') }}"{% if active_page|default('') == 'contacto' %} aria-current="page"{% endif %}>Marcar sessão</a>
       </nav>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-label="Abrir menu">
         <span></span><span></span>
@@ -28,11 +28,11 @@
     </div>
     <div class="mobile-menu" aria-hidden="true" inert>
       <nav aria-label="Navegação móvel">
-        <a href="{{ url_for('portfolio') }}"{% if active_page|default('') == 'portfolio' %} aria-current="page"{% endif %}>Portefólio</a>
-        <a href="{{ url_for('servicos') }}"{% if active_page|default('') == 'servicos' %} aria-current="page"{% endif %}>Serviços</a>
-        <a href="{{ url_for('sobre') }}"{% if active_page|default('') == 'sobre' %} aria-current="page"{% endif %}>Sobre</a>
-        <a href="{{ url_for('consultar_pedido') }}"{% if active_page|default('') == 'consultar' %} aria-current="page"{% endif %}>Consultar pedido</a>
-        <a href="{{ url_for('contacto') }}"{% if active_page|default('') == 'contacto' %} aria-current="page"{% endif %}>Marcar sessão</a>
+        <a href="{{ url_for('publico.portfolio') }}"{% if active_page|default('') == 'portfolio' %} aria-current="page"{% endif %}>Portefólio</a>
+        <a href="{{ url_for('publico.servicos') }}"{% if active_page|default('') == 'servicos' %} aria-current="page"{% endif %}>Serviços</a>
+        <a href="{{ url_for('publico.sobre') }}"{% if active_page|default('') == 'sobre' %} aria-current="page"{% endif %}>Sobre</a>
+        <a href="{{ url_for('publico.consultar_pedido') }}"{% if active_page|default('') == 'consultar' %} aria-current="page"{% endif %}>Consultar pedido</a>
+        <a href="{{ url_for('publico.contacto') }}"{% if active_page|default('') == 'contacto' %} aria-current="page"{% endif %}>Marcar sessão</a>
       </nav>
     </div>
   </header>
@@ -45,7 +45,7 @@
     <div class="container studio-footer-inner">
       <span>© <span data-year>2026</span> Beatriz Vilaça Fotografia · Braga</span>
       <button class="theme-toggle" data-theme-toggle type="button" aria-label="Alternar tema claro/escuro">modo escuro</button>
-      <a href="{{ url_for('inicio') }}">Voltar ao início</a>
+      <a href="{{ url_for('publico.inicio') }}">Voltar ao início</a>
     </div>
   </footer>
   <script src="{{ url_for('static', filename='js/main.js') }}" defer></script>
