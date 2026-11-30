@@ -262,6 +262,9 @@ class TestPainelAdministracao(BaseWebTest):
     def setUp(self):
         super().setUp()
         self.servicos.auth.obter_administrador_por_id.return_value = Administrador(1, "admin", "hash")
+        self.servicos.pedido.contar_pedidos_por_estado.return_value = {
+            estado.value: 0 for estado in EstadoPedido
+        } | {"Pendente": 2, "Confirmada": 1}
         with self.client.session_transaction() as sessao:
             sessao["id_admin"] = 1
 
@@ -320,6 +323,33 @@ class TestPainelAdministracao(BaseWebTest):
         resposta = self.post("/admin/pedidos/1/estado", {"estado": "Confirmada"})
         self.assertEqual(resposta.status_code, 302)
         self.servicos.pedido.alterar_estado_equipa.assert_not_called()
+
+    def test_painel_mostra_observacoes(self):
+        pedido = self.detalhe_pedido() | {"observacoes": "Cerca de 120 convidados."}
+        self.servicos.pedido.listar_pedidos_com_detalhes.return_value = [pedido]
+        self.assertIn("Cerca de 120 convidados.", self.texto(self.client.get("/admin/")))
+
+    def test_painel_mostra_contagens_por_estado(self):
+        self.servicos.pedido.listar_pedidos_com_detalhes.return_value = []
+        texto = self.texto(self.client.get("/admin/"))
+        self.assertIn("?estado=Pendente", texto)
+        self.assertRegex(texto, r"Todos <span>3</span>")
+
+    def test_filtro_por_estado_e_passado_ao_servico(self):
+        self.servicos.pedido.listar_pedidos_com_detalhes.return_value = []
+        texto = self.texto(self.client.get("/admin/?estado=Pendente"))
+        self.servicos.pedido.listar_pedidos_com_detalhes.assert_called_once_with(EstadoPedido.PENDENTE)
+        self.assertIn("Sem pedidos no estado", texto)
+
+    def test_filtro_invalido_mostra_todos(self):
+        self.servicos.pedido.listar_pedidos_com_detalhes.return_value = []
+        self.client.get("/admin/?estado=Inventado")
+        self.servicos.pedido.listar_pedidos_com_detalhes.assert_called_once_with(None)
+
+    def test_alterar_estado_volta_ao_mesmo_filtro(self):
+        resposta = self.post("/admin/pedidos/1/estado", {"estado": "Confirmada", "filtro": "Pendente"})
+        self.assertEqual(resposta.status_code, 302)
+        self.assertIn("estado=Pendente", resposta.headers["Location"])
 
 
 if __name__ == "__main__":

@@ -37,11 +37,23 @@
       <h1>Pedidos</h1>
     </div>
     <ul class="painel-resumo" aria-label="Resumo dos pedidos">
-      <li><strong>{{ pedidos|length }}</strong> no total</li>
-      <li><strong>{{ pedidos|selectattr("estado", "equalto", "Pendente")|list|length }}</strong> por confirmar</li>
-      <li><strong>{{ pedidos|selectattr("estado", "equalto", "Confirmada")|list|length }}</strong> confirmados</li>
+      <li><strong>{{ contagem.values()|sum }}</strong> no total</li>
+      <li><strong>{{ contagem["Pendente"] }}</strong> por confirmar</li>
+      <li><strong>{{ contagem["Confirmada"] }}</strong> confirmados</li>
     </ul>
   </div>
+
+  {# Filtro por estado: cada ligação mostra quantos pedidos tem esse estado #}
+  <nav class="filtros painel-filtros" aria-label="Filtrar pedidos por estado">
+    <a href="{{ url_for('admin.painel') }}"{% if not filtro %} class="is-active" aria-current="page"{% endif %}>
+      Todos <span>{{ contagem.values()|sum }}</span>
+    </a>
+    {% for estado in estados %}
+      <a href="{{ url_for('admin.painel', estado=estado) }}"{% if filtro == estado %} class="is-active" aria-current="page"{% endif %}>
+        {{ estado }} <span>{{ contagem[estado] }}</span>
+      </a>
+    {% endfor %}
+  </nav>
 
   {% with mensagens = get_flashed_messages(with_categories=true) %}
     {% for categoria, mensagem in mensagens %}
@@ -74,6 +86,9 @@
               <td data-label="Evento">
                 <strong>{{ p.tipo_evento }}</strong>
                 <span>{{ p.localizacao }}</span>
+                {% if p.observacoes %}
+                  <p class="observacoes"><span class="visualmente-oculto">Observações: </span>{{ p.observacoes }}</p>
+                {% endif %}
               </td>
               <td data-label="Sessão">
                 <strong>{{ p.data_sessao.strftime('%d/%m/%Y') }}</strong>
@@ -89,6 +104,7 @@
                   <form method="post" action="{{ url_for('admin.alterar_estado_pedido', id_pedido=p.id_pedido) }}">
                     <input type="hidden" name="_csrf_token" value="{{ csrf_token }}">
                     <input type="hidden" name="estado" value="{{ seguinte }}">
+                    <input type="hidden" name="filtro" value="{{ filtro }}">
                     <button class="botao botao--primario botao--pequeno" type="submit" aria-label="{{ rotulos[seguinte] }} pedido {{ p.codigo_consulta }}">{{ rotulos[seguinte] }}</button>
                   </form>
                 {% endif %}
@@ -96,6 +112,7 @@
                   <form method="post" action="{{ url_for('admin.alterar_estado_pedido', id_pedido=p.id_pedido) }}">
                     <input type="hidden" name="_csrf_token" value="{{ csrf_token }}">
                     <input type="hidden" name="estado" value="Cancelada">
+                    <input type="hidden" name="filtro" value="{{ filtro }}">
                     <button class="botao botao--perigo botao--pequeno" type="submit" aria-label="Cancelar pedido {{ p.codigo_consulta }}">Cancelar</button>
                   </form>
                 {% endif %}
@@ -107,8 +124,13 @@
     </div>
   {% else %}
     <section class="painel-vazio">
-      <h2>Sem pedidos por agora</h2>
-      <p>Os novos pedidos de marcação vão aparecer aqui.</p>
+      {% if filtro %}
+        <h2>Sem pedidos no estado “{{ filtro }}”</h2>
+        <p><a href="{{ url_for('admin.painel') }}">Ver todos os pedidos</a></p>
+      {% else %}
+        <h2>Sem pedidos por agora</h2>
+        <p>Os novos pedidos de marcação vão aparecer aqui.</p>
+      {% endif %}
     </section>
   {% endif %}
 </main>

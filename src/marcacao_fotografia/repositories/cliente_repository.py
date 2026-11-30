@@ -1,26 +1,30 @@
-from marcacao_fotografia.domain.cliente import Cliente
+from marcacao_fotografia.domain.cliente import Cliente, EmailJaExisteError
 
 class ClienteRepository:
     def __init__(self, conexao):
-        
         self.conexao = conexao
 
-    # Guardar um cliente no banco de dados
+    # Guardar um cliente na base de dados.
+    # ON CONFLICT evita o erro da restrição UNIQUE quando dois pedidos tentam
+    # criar o mesmo email ao mesmo tempo: nesse caso não se insere nada.
     def guardar_cliente(self, cliente: Cliente) -> Cliente:
         query = """
         INSERT INTO cliente (nome, email, telefone)
         VALUES (%s, %s, %s)
+        ON CONFLICT (email) DO NOTHING
         RETURNING id_cliente
         """
         try:
             with self.conexao.cursor() as cursor:
                 cursor.execute(query, (cliente.nome, cliente.email, cliente.telefone))
                 resultado = cursor.fetchone()
-                novo_id = resultado["id_cliente"]
             self.conexao.commit()
         except Exception:
             self.conexao.rollback()
             raise
+        if resultado is None:
+            raise EmailJaExisteError(f"Já existe um cliente registado com o email '{cliente.email}'.")
+        novo_id = resultado["id_cliente"]
         return Cliente(id_cliente=novo_id, nome=cliente.nome, email=cliente.email, telefone=cliente.telefone)
 
     # Procurar um cliente pelo email

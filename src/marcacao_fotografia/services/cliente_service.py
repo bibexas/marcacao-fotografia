@@ -1,8 +1,7 @@
-from marcacao_fotografia.domain.cliente import Cliente, DadosClienteInvalidos
+from marcacao_fotografia.domain.cliente import Cliente, EmailJaExisteError
 from marcacao_fotografia.repositories.cliente_repository import ClienteRepository
 
-class EmailJaExisteError(ValueError):
-    pass
+__all__ = ["ClienteNaoEncontradoError", "ClienteService", "EmailJaExisteError"]
 
 class ClienteNaoEncontradoError(ValueError):
     pass
@@ -48,4 +47,9 @@ class ClienteService:
         cliente = self.cliente_repo.procurar_email(email.strip())
         if cliente:
             return cliente
-        return self.criar_cliente(nome, email, telefone)
+        try:
+            return self.criar_cliente(nome, email, telefone)
+        except EmailJaExisteError:
+            # Outro pedido com o mesmo email criou o cliente entre a procura e a
+            # inserção (dois envios quase em simultâneo): reutiliza-se esse cliente.
+            return self.obter_cliente_por_email(email)

@@ -114,8 +114,9 @@ class PedidoRepository:
 
         return self.linha_para_pedido(linha)
 
-    # Listar todos os pedidos com os dados do cliente e do tipo de evento
-    def listar_com_detalhes(self) -> list[dict]:
+    # Listar os pedidos com os dados do cliente e do tipo de evento,
+    # opcionalmente só os de um estado (usa o índice idx_pedido_estado)
+    def listar_com_detalhes(self, estado: EstadoPedido | None = None) -> list[dict]:
         query = """
         SELECT
             p.id_pedido,
@@ -133,11 +134,23 @@ class PedidoRepository:
         FROM pedido p
         JOIN cliente c ON c.id_cliente = p.id_cliente
         JOIN tipo_evento t ON t.id_tipo = p.id_tipo
-        ORDER BY p.data_sessao, p.hora_inicio
         """
+        parametros = ()
+        if estado is not None:
+            query += " WHERE p.estado = %s"
+            parametros = (estado.value,)
+        query += " ORDER BY p.data_sessao, p.hora_inicio"
+        with self.conexao.cursor() as cursor:
+            cursor.execute(query, parametros)
+            return cursor.fetchall()
+
+    # Contar os pedidos de cada estado, para os filtros do painel
+    def contar_por_estado(self) -> dict[str, int]:
+        query = "SELECT estado, COUNT(*) AS total FROM pedido GROUP BY estado"
         with self.conexao.cursor() as cursor:
             cursor.execute(query)
-            return cursor.fetchall()
+            linhas = cursor.fetchall()
+        return {linha["estado"]: linha["total"] for linha in linhas}
 
     # Verificar se existe sobreposição com pedidos confirmados
     def existe_sobreposicao(

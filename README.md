@@ -18,7 +18,8 @@ Para a minha equipa este sistema traz a vantagem de centralizar a gestão dos pe
 ├── docs/
 │   └── schema.sql                 # Esquema PostgreSQL e tipos de evento iniciais
 ├── scripts/
-│   └── create_admin.py            # Utilitário interativo para criar administradores
+│   ├── create_admin.py            # Utilitário interativo para criar administradores
+│   └── dados_demo.py              # Pedidos de demonstração em todos os estados
 ├── src/marcacao_fotografia/
 │   ├── app.py                     # Criação e configuração da aplicação Flask
 │   ├── config.py                  # Leitura das variáveis de ambiente
@@ -106,6 +107,30 @@ python scripts/create_admin.py
 ```
 
 Introduza o username e a password quando solicitados.
+
+## Dados de demonstração
+
+Para experimentar o painel e a consulta sem criar pedidos à mão:
+
+```powershell
+python scripts/dados_demo.py
+```
+
+São criados 7 pedidos, um em cada estado, com códigos fáceis de lembrar:
+
+| Código | Estado | Para mostrar |
+|---|---|---|
+| `AGUARDA2` | Pendente | Confirmar um pedido e cancelar pela página de consulta |
+| `CONFIRM3` | Confirmada | Horário bloqueado no formulário público |
+| `SOBREPO4` | Pendente | A confirmação é recusada por se sobrepor a `CONFIRM3` |
+| `REALIZA5` | Realizada | Avançar para "Em Tratamento" |
+| `EMTRATA6` | Em Tratamento | Avançar para "Entregue" |
+| `ENTREGA7` | Entregue | Pedido concluído |
+| `CANCELA8` | Cancelada | Pedido cancelado |
+
+As datas são calculadas a partir do dia em que o script corre. Correr o script outra vez não duplica nada.
+Para recomeçar do zero, use `python scripts/dados_demo.py --limpar`: apaga **todos** os pedidos e clientes
+(pede confirmação), mas mantém os administradores e os tipos de evento.
 
 ## Executar a aplicação
 

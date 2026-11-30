@@ -102,8 +102,13 @@ class PedidoService:
         return pedido
 
     # Listar os pedidos com os dados do cliente, para o painel da equipa
-    def listar_pedidos_com_detalhes(self) -> list[dict]:
-        return self.pedido_repo.listar_com_detalhes()
+    def listar_pedidos_com_detalhes(self, estado: EstadoPedido | None = None) -> list[dict]:
+        return self.pedido_repo.listar_com_detalhes(estado)
+
+    # Número de pedidos em cada estado (inclui os estados sem pedidos, com 0)
+    def contar_pedidos_por_estado(self) -> dict[str, int]:
+        contagem = self.pedido_repo.contar_por_estado()
+        return {estado.value: contagem.get(estado.value, 0) for estado in EstadoPedido}
 
     # Listar os horários indisponíveis para uma determinada data
     def listar_horarios_indisponiveis(self, data_sessao: date) -> list[tuple[time, time]]:

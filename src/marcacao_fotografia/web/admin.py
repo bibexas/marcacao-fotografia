@@ -25,14 +25,25 @@ ROTULOS_ACAO = {
 }
 
 
+# Converter o filtro do URL (?estado=Pendente) num estado válido, ou None
+def _ler_filtro(valor: str | None) -> EstadoPedido | None:
+    try:
+        return EstadoPedido(valor) if valor else None
+    except ValueError:
+        return None
+
+
 @admin_bp.route("/")
 @login_required
 def painel():
     servicos = obter_servicos()
-    pedidos = servicos.pedido.listar_pedidos_com_detalhes()
+    filtro = _ler_filtro(request.args.get("estado"))
     return render_template(
         "admin/dashboard.html",
-        pedidos=pedidos,
+        pedidos=servicos.pedido.listar_pedidos_com_detalhes(filtro),
+        contagem=servicos.pedido.contar_pedidos_por_estado(),
+        estados=[estado.value for estado in EstadoPedido],
+        filtro=filtro.value if filtro else "",
         proximos=PROXIMO_ESTADO,
         rotulos=ROTULOS_ACAO,
         cancelaveis=CANCELAVEIS,
@@ -43,16 +54,19 @@ def painel():
 @login_required
 def alterar_estado_pedido(id_pedido):
     validar_csrf()
+    # Voltar ao mesmo filtro em que a equipa estava
+    filtro = _ler_filtro(request.form.get("filtro"))
+    destino = url_for("admin.painel", estado=filtro.value) if filtro else url_for("admin.painel")
     valor = request.form.get("estado", "")
     try:
         novo_estado = EstadoPedido(valor)
     except ValueError:
         flash("Estado de pedido inválido.", "erro")
-        return redirect(url_for("admin.painel"))
+        return redirect(destino)
     try:
         servicos = obter_servicos()
         servicos.pedido.alterar_estado_equipa(id_pedido, novo_estado)
         flash("Estado do pedido atualizado com sucesso.", "sucesso")
     except ValueError as erro:
         flash(str(erro), "erro")
-    return redirect(url_for("admin.painel"))
+    return redirect(destino)

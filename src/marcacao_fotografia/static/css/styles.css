@@ -1196,6 +1196,50 @@ p:last-child { margin-bottom: 0; }
 .painel-vazio h2 { margin-bottom: 8px; font-size: 1.5rem; }
 .painel-vazio p { color: var(--tinta-suave); }
 
+.painel-filtros { margin-bottom: 20px; }
+.painel-filtros a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 8px 16px;
+  border: 1px solid var(--linha-forte);
+  border-radius: 999px;
+  color: var(--tinta);
+  font-size: 0.9rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background-color .2s, color .2s, border-color .2s;
+}
+.painel-filtros a:hover { border-color: var(--tinta); }
+.painel-filtros a span {
+  min-width: 22px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: var(--fundo-alt);
+  color: var(--tinta-suave);
+  font-size: 0.8rem;
+  text-align: center;
+}
+.painel-filtros a.is-active { background: var(--tinta); border-color: var(--tinta); color: var(--fundo); }
+.painel-filtros a.is-active span { background: color-mix(in srgb, var(--fundo) 20%, transparent); color: var(--fundo); }
+
+.tabela-pedidos td:first-child { min-width: 220px; }
+.tabela-pedidos td[data-label="Sessão"] { white-space: nowrap; }
+
+.tabela-pedidos .observacoes {
+  max-width: 36ch;
+  margin: 8px 0 0;
+  padding: 8px 10px;
+  border-left: 3px solid var(--acento-suave);
+  background: var(--fundo-alt);
+  border-radius: 0 var(--raio-pequeno) var(--raio-pequeno) 0;
+  color: var(--tinta);
+  font-size: 0.86rem;
+  line-height: 1.45;
+  white-space: pre-line;
+}
+
 /* ------------------------------------------------------------- animação */
 .js [data-reveal] {
   opacity: 0;

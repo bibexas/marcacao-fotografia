@@ -3,6 +3,9 @@ from dataclasses import dataclass
 class DadosClienteInvalidos(ValueError):
     pass
 
+class EmailJaExisteError(ValueError):
+    pass
+
 # Tamanhos máximos definidos no esquema da base de dados
 TAMANHO_MAX_NOME = 100
 TAMANHO_MAX_EMAIL = 100
