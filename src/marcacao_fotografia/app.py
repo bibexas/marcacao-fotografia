@@ -6,6 +6,7 @@ from flask import Flask, render_template, session
 from marcacao_fotografia import config
 from marcacao_fotografia.web.admin import admin_bp
 from marcacao_fotografia.web.auth import auth_bp
+from marcacao_fotografia.web.fotos import url_foto
 from marcacao_fotografia.web.publico import publico_bp
 from marcacao_fotografia.web.servicos import fechar_conexao
 
@@ -32,15 +33,26 @@ def criar_app() -> Flask:
         if token is None:
             token = secrets.token_urlsafe(32)
             session["_csrf_token"] = token
-        return {"csrf_token": token}
+        return {"csrf_token": token, "url_foto": url_foto}
 
+    # Uma só página de erro, com o texto adequado a cada código
     @app.errorhandler(404)
     def pagina_nao_encontrada(_erro):
-        return render_template("errors/404.html"), 404
+        return render_template(
+            "erro.html",
+            codigo=404,
+            titulo="Página não encontrada",
+            mensagem="O endereço pode estar incorreto ou a página já não existir.",
+        ), 404
 
     @app.errorhandler(500)
     def erro_interno(_erro):
-        return render_template("errors/500.html"), 500
+        return render_template(
+            "erro.html",
+            codigo=500,
+            titulo="Não foi possível concluir o pedido",
+            mensagem="Ocorreu um erro inesperado. Tente novamente dentro de alguns minutos.",
+        ), 500
 
     return app
 

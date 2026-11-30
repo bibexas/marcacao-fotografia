@@ -1,102 +1,143 @@
 {% extends "base.html" %}
-{% block title %}Beatriz Vilaça — Fotografia{% endblock %}
-{% block meta_description %}Beatriz Vilaça Fotografia — cobertura de eventos culturais, festivais, serenatas e retratos em Braga.{% endblock %}
+{% from "_componentes.html" import moldura, cta_final with context %}
+{% block title %}Beatriz Vilaça — Fotografia de eventos e retrato em Braga{% endblock %}
+{% block meta_description %}Fotografia de festivais, eventos académicos, serenatas, celebrações e retratos em Braga. Marque a sua sessão online e acompanhe o pedido com um código.{% endblock %}
+{% block body_class %}pagina-inicio{% endblock %}
 {% block content %}
-    <section class="studio-hero" id="sobre">
-      <div class="studio-hero-copy" data-reveal>
-        <p class="overline">Fotografia de evento &amp; retrato · Braga</p>
-        <h1>Um eternizar de memórias.</h1>
-        <p class="studio-intro">Sou a Beatriz Vilaça e o meu trabalho passa por captar a energia real de cada momento — de festivais de música e serenatas noturnas a retratos pensados ao detalhe. Cada cobertura é preparada à medida do ambiente e das pessoas à frente da câmara.</p>
-        <div class="studio-actions">
-          <a class="button button--primary" href="{{ url_for('publico.contacto') }}">Marcar uma sessão</a>
-          <a class="button button--secondary" href="{{ url_for('publico.portfolio') }}">Ver portefólio</a>
-        </div>
+<section class="hero">
+  <div class="container hero-grelha">
+    <div class="hero-texto">
+      <p class="sobretitulo">Fotografia de eventos &amp; retrato · Braga</p>
+      <h1>Momentos reais, fotografados com intenção.</h1>
+      <p class="hero-lead">Festivais, serenatas, celebrações e retratos — cobertos com atenção ao ambiente e às pessoas, e entregues numa galeria privada pronta a partilhar.</p>
+      <div class="acoes">
+        <a class="botao botao--primario" href="{{ url_for('publico.contacto') }}">Marcar a minha sessão</a>
+        <a class="botao botao--secundario" href="{{ url_for('publico.portfolio') }}">Ver portefólio</a>
       </div>
-      <div class="studio-mark" aria-hidden="true" data-reveal>
-        <svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
-          <circle cx="200" cy="200" r="188" fill="none" stroke="var(--line)" stroke-width="1.5"/>
-          <g class="iris-blade">
-            <path d="M200 200 L200 36 A164 164 0 0 1 342 118 Z" fill="var(--accent-soft)"/>
-            <path d="M200 200 L342 118 A164 164 0 0 1 342 282 Z" fill="var(--moss)" opacity=".55"/>
-            <path d="M200 200 L342 282 A164 164 0 0 1 200 364 Z" fill="var(--accent-soft)"/>
-            <path d="M200 200 L200 364 A164 164 0 0 1 58 282 Z" fill="var(--moss)" opacity=".4"/>
-            <path d="M200 200 L58 282 A164 164 0 0 1 58 118 Z" fill="var(--accent-soft)"/>
-            <path d="M200 200 L58 118 A164 164 0 0 1 200 36 Z" fill="var(--moss)" opacity=".55"/>
-          </g>
-          <circle cx="200" cy="200" r="62" fill="var(--paper)" stroke="var(--accent)" stroke-width="2"/>
-          <circle cx="200" cy="200" r="6" fill="var(--accent)"/>
-        </svg>
-      </div>
-    </section>
+      <ul class="confianca" aria-label="Porque marcar comigo">
+        <li><strong>20+</strong> eventos fotografados</li>
+        <li><strong>2 dias úteis</strong> para resposta</li>
+        <li><strong>Sem compromisso</strong> até confirmar</li>
+      </ul>
+    </div>
+    <div class="hero-foto">
+      {{ moldura("hero", "Fotografia de destaque de Beatriz Vilaça", "retrato", prioridade=true) }}
+    </div>
+  </div>
+</section>
 
-    <section class="studio-section" id="portfolio">
-      <div class="container">
-        <div class="studio-section-head" data-reveal>
-          <h2>Trabalhos recentes</h2>
-          <a class="section-link" href="{{ url_for('publico.portfolio') }}">Ver portefólio completo</a>
-        </div>
-        <div class="studio-sheet" data-reveal>
-          <article class="studio-frame">
-            <div class="studio-frame-art f1"><span>Arraial Azeiteiro 2026</span></div>
-            <div class="studio-frame-meta"><span>IMG_014</span><span>50mm f/1.8</span></div>
-          </article>
-          <article class="studio-frame">
-            <div class="studio-frame-art f2"><span>Sardinha Biba</span></div>
-            <div class="studio-frame-meta"><span>IMG_027</span><span>85mm f/1.4</span></div>
-          </article>
-          <article class="studio-frame">
-            <div class="studio-frame-art f3"><span>X MomenTMUM</span></div>
-            <div class="studio-frame-meta"><span>IMG_041</span><span>35mm f/2.0</span></div>
-          </article>
-        </div>
+<section class="secao">
+  <div class="container">
+    <div class="secao-cabecalho" data-reveal>
+      <div>
+        <p class="sobretitulo">Portefólio</p>
+        <h2>Trabalhos recentes</h2>
       </div>
-    </section>
+      <a class="link-seta" href="{{ url_for('publico.portfolio') }}">Ver portefólio completo</a>
+    </div>
+    <div class="grelha-3" data-reveal>
+      <figure class="cartao-foto">
+        {{ moldura("destaque-1", "Arraial Azeiteiro 2026", "alto") }}
+        <figcaption><strong>Arraial Azeiteiro 2026</strong><span>Festival · Noite</span></figcaption>
+      </figure>
+      <figure class="cartao-foto">
+        {{ moldura("destaque-2", "Sardinha Biba", "alto") }}
+        <figcaption><strong>Sardinha Biba</strong><span>Evento académico</span></figcaption>
+      </figure>
+      <figure class="cartao-foto">
+        {{ moldura("destaque-3", "X MomenTMUM", "alto") }}
+        <figcaption><strong>X MomenTMUM</strong><span>Palco</span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
 
-    <section class="studio-section" id="servicos">
-      <div class="container">
-        <div class="studio-section-head" data-reveal>
-          <h2>Serviços</h2>
-          <a class="section-link" href="{{ url_for('publico.servicos') }}">Ver serviços e preços</a>
-        </div>
-        <div class="studio-plans" data-reveal>
-          <article class="studio-plan">
-            <h3>Retrato individual</h3>
-            <p>Sessão em exterior ou localização à escolha, para marca pessoal ou portefólio.</p>
-            <div class="studio-price">120€<span> / sessão</span></div>
-          </article>
-          <article class="studio-plan studio-plan-featured">
-            <h3>Evento noturno</h3>
-            <p>Cobertura integral de festivais, serenatas, galas e celebrações em ambiente noturno.</p>
-            <div class="studio-price">950€<span> / dia</span></div>
-          </article>
-          <article class="studio-plan">
-            <h3>Evento diário</h3>
-            <p>Cobertura documental de encontros, iniciativas culturais e celebrações privadas.</p>
-            <div class="studio-price">280€<span> / meio dia</span></div>
-          </article>
-        </div>
+<section class="secao secao--alternada">
+  <div class="container">
+    <div class="secao-cabecalho" data-reveal>
+      <div>
+        <p class="sobretitulo">Serviços</p>
+        <h2>Escolha o tipo de sessão</h2>
       </div>
-    </section>
+      <a class="link-seta" href="{{ url_for('publico.servicos') }}">Ver o que inclui cada pacote</a>
+    </div>
+    <div class="grelha-3 planos" data-reveal>
+      <article class="plano">
+        <h3>Retrato individual</h3>
+        <p>Sessão em exterior ou num local à escolha, para marca pessoal ou portefólio.</p>
+        <p class="preco">120€ <span>/ sessão</span></p>
+        <a class="botao botao--secundario" href="{{ url_for('publico.contacto') }}">Marcar retrato</a>
+      </article>
+      <article class="plano plano--destaque">
+        <p class="etiqueta">Mais procurado</p>
+        <h3>Evento noturno</h3>
+        <p>Cobertura integral de festivais, serenatas, galas e celebrações noturnas.</p>
+        <p class="preco">950€ <span>/ dia</span></p>
+        <a class="botao botao--primario" href="{{ url_for('publico.contacto') }}">Marcar evento</a>
+      </article>
+      <article class="plano">
+        <h3>Evento diurno</h3>
+        <p>Cobertura documental de encontros, iniciativas culturais e celebrações privadas.</p>
+        <p class="preco">280€ <span>/ meio dia</span></p>
+        <a class="botao botao--secundario" href="{{ url_for('publico.contacto') }}">Marcar evento</a>
+      </article>
+    </div>
+  </div>
+</section>
 
-    <section class="studio-section studio-testimonials">
-      <div class="container">
-        <div class="studio-section-head" data-reveal>
-          <h2>Feedback de quem já fotografou comigo</h2>
-        </div>
-        <div class="studio-quotes" data-reveal>
-          <figure>
-            <blockquote>“Conseguiu captar exatamente o ambiente do festival e a reação do público em palco, mesmo com luz difícil.”</blockquote>
-            <figcaption>— Organização de Festival Académico, Braga</figcaption>
-          </figure>
-          <figure>
-            <blockquote>“Precisava de retratos para o meu portefólio profissional e costumava sentir-me pouco à vontade. O processo foi leve e natural.”</blockquote>
-            <figcaption>— Marta Sousa, sessão de retrato</figcaption>
-          </figure>
-          <figure>
-            <blockquote>“Entrega rápida, atenção aos detalhes do evento e fotografias com uma identidade visual muito consistente.”</blockquote>
-            <figcaption>— Comissão de Celebração Privada</figcaption>
-          </figure>
-        </div>
+<section class="secao">
+  <div class="container">
+    <div class="secao-cabecalho" data-reveal>
+      <div>
+        <p class="sobretitulo">Como funciona</p>
+        <h2>Do pedido às fotografias, sem trocas de mensagens perdidas</h2>
       </div>
-    </section>
+    </div>
+    <ol class="passos" data-reveal>
+      <li>
+        <h3>Faça o pedido</h3>
+        <p>Escolha a data e as horas livres no formulário. Demora menos de 5 minutos.</p>
+      </li>
+      <li>
+        <h3>Receba um código</h3>
+        <p>Com ele acompanha o estado do pedido a qualquer momento, sem precisar de conta.</p>
+      </li>
+      <li>
+        <h3>Confirmamos a data</h3>
+        <p>Respondo em até 2 dias úteis e, depois de confirmado, o horário fica reservado para si.</p>
+      </li>
+      <li>
+        <h3>Receba as fotografias</h3>
+        <p>Editadas e entregues numa galeria online privada, em alta resolução.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="secao secao--alternada">
+  <div class="container">
+    <div class="secao-cabecalho" data-reveal>
+      <div>
+        <p class="sobretitulo">Testemunhos</p>
+        <h2>O que dizem as pessoas que fotografei</h2>
+      </div>
+    </div>
+    <div class="grelha-3 testemunhos" data-reveal>
+      <figure class="testemunho">
+        <blockquote>“Conseguiu captar exatamente o ambiente do festival e a reação do público em palco, mesmo com luz difícil.”</blockquote>
+        <figcaption>Organização de festival académico, Braga</figcaption>
+      </figure>
+      <figure class="testemunho">
+        <blockquote>“Costumava sentir-me pouco à vontade em fotografias. O processo foi leve e natural, e os retratos ficaram incríveis.”</blockquote>
+        <figcaption>Marta Sousa, sessão de retrato</figcaption>
+      </figure>
+      <figure class="testemunho">
+        <blockquote>“Entrega rápida, atenção aos detalhes do evento e fotografias com uma identidade visual muito consistente.”</blockquote>
+        <figcaption>Comissão de celebração privada</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+{{ cta_final() }}
 {% endblock %}

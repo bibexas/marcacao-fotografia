@@ -24,7 +24,7 @@ from marcacao_fotografia.services.auth_service import (  # noqa: E402
 from marcacao_fotografia.services.pedido_service import PedidoNaoEncontradoError  # noqa: E402
 
 TOKEN = "token-csrf-de-teste"
-MODULOS_COM_SERVICOS = ("publico", "auth", "admin", "decorators")
+MODULOS_COM_SERVICOS = ("publico", "auth", "admin")
 MODULOS_COM_LIMITE = ("publico", "auth")
 
 

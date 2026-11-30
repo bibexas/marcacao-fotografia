@@ -1,43 +1,33 @@
-<!DOCTYPE html>
-<html lang="pt-PT">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Acesso à administração de Beatriz Vilaça Fotografia.">
-  <title>Iniciar sessão — Beatriz Vilaça Fotografia</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,500&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
-</head>
-<body class="studio-home auth-page">
-  <a class="skip-link" href="#conteudo">Saltar para o conteúdo</a>
-  <main id="conteudo">
-    <div class="login-card">
-      <h1>Área reservada</h1>
+{% extends "base.html" %}
+{% block meta %}<meta name="robots" content="noindex">{% endblock %}
+{% block title %}Iniciar sessão — Beatriz Vilaça Fotografia{% endblock %}
+{% block meta_description %}Acesso à administração de Beatriz Vilaça Fotografia.{% endblock %}
+{% block body_class %}pagina-login{% endblock %}
+{% block corpo %}
+<main id="conteudo" class="login">
+  <div class="login-cartao">
+    <a class="marca" href="{{ url_for('publico.inicio') }}">beatriz vilaça<span>.</span></a>
+    <h1>Área reservada</h1>
+    <p class="login-texto">Acesso à gestão dos pedidos de marcação.</p>
 
-      {% with messages = get_flashed_messages(with_categories=true) %}
-        {% if messages %}
-          <div aria-label="Mensagens">
-            {% for category, message in messages %}
-              <p class="flash flash--{{ category }}" role="{{ 'alert' if category == 'erro' else 'status' }}">{{ message }}</p>
-            {% endfor %}
-          </div>
-        {% endif %}
-      {% endwith %}
+    {% with mensagens = get_flashed_messages(with_categories=true) %}
+      {% for categoria, mensagem in mensagens %}
+        <p class="aviso aviso--{{ categoria }}" role="{{ 'alert' if categoria == 'erro' else 'status' }}">{{ mensagem }}</p>
+      {% endfor %}
+    {% endwith %}
 
-      <form method="post">
-        <input type="hidden" name="_csrf_token" value="{{ csrf_token }}">
+    <form class="login-form" method="post">
+      <input type="hidden" name="_csrf_token" value="{{ csrf_token }}">
+      <label class="campo">Nome de utilizador
+        <input id="username" name="username" autocomplete="username" required autofocus>
+      </label>
+      <label class="campo">Palavra-passe
+        <input id="password" name="password" type="password" autocomplete="current-password" required>
+      </label>
+      <button class="botao botao--primario" type="submit">Entrar</button>
+    </form>
 
-        <label for="username">Nome de utilizador
-          <input id="username" name="username" autocomplete="username" required>
-        </label>
-        <label for="password">Palavra-passe
-          <input id="password" name="password" type="password" autocomplete="current-password" required>
-        </label>
-        <button class="button button--primary" type="submit">Entrar</button>
-      </form>
-    </div>
-  </main>
-</body>
-</html>
+    <a class="login-voltar" href="{{ url_for('publico.inicio') }}">← Voltar ao site</a>
+  </div>
+</main>
+{% endblock %}

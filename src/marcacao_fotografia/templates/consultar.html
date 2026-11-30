@@ -2,49 +2,72 @@
 {% set active_page = "consultar" %}
 {% block title %}Consultar pedido — Beatriz Vilaça{% endblock %}
 {% block meta_description %}Acompanhe o estado do seu pedido de fotografia com o código de consulta.{% endblock %}
-{% block body_class %}studio-home studio-consult-page{% endblock %}
+{% block body_class %}pagina-consultar{% endblock %}
+{% set fluxo = ["Pendente", "Confirmada", "Realizada", "Em Tratamento", "Entregue"] %}
 {% block content %}
-<div class="page-portfolio">
-  <section class="page-heading container" data-reveal>
-    <p class="overline">Acompanhamento</p>
-    <h1>Consulte o estado do seu pedido.</h1>
-    <p>Introduza o código recebido depois de submeter a marcação.</p>
-  </section>
+<section class="cabecalho-pagina">
+  <div class="container container--estreito">
+    <p class="sobretitulo">Acompanhamento</p>
+    <h1>Consulte o estado do seu pedido</h1>
+    <p class="lead">Introduza o código de 8 caracteres que recebeu depois de fazer o pedido.</p>
+  </div>
+</section>
 
-  <section class="container studio-consult-page-content">
+<section class="secao secao--compacta">
+  <div class="container container--estreito">
     {% with mensagens = get_flashed_messages(with_categories=true) %}
       {% for categoria, mensagem in mensagens %}
-        <p class="flash flash--{{ categoria }}" role="status">{{ mensagem }}</p>
+        <p class="aviso aviso--{{ categoria }}" role="{{ 'alert' if categoria == 'erro' else 'status' }}">{{ mensagem }}</p>
       {% endfor %}
     {% endwith %}
 
-    <form class="consult-form" method="post" action="{{ url_for('publico.consultar_pedido') }}">
+    <form class="consulta" method="post" action="{{ url_for('publico.consultar_pedido') }}">
       <input type="hidden" name="_csrf_token" value="{{ csrf_token }}">
       <label for="codigo-consulta">Código de consulta</label>
-      <div class="consult-form-controls">
+      <div class="consulta-controlos">
         <input id="codigo-consulta" name="codigo_consulta" value="{{ codigo_consulta|default('') }}"
-               minlength="8" maxlength="8" autocomplete="off" autocapitalize="characters" required>
-        <button class="button button--primary" type="submit">Consultar</button>
+               minlength="8" maxlength="8" autocomplete="off" autocapitalize="characters"
+               spellcheck="false" placeholder="Ex.: K7M2Q9XA" required>
+        <button class="botao botao--primario" type="submit">Consultar</button>
       </div>
     </form>
 
     {% if pedido_consultado %}
-      <section class="request-result" aria-live="polite">
-        <h2>Pedido {{ pedido_consultado.codigo_consulta }}</h2>
-        <p>Estado: <strong>{{ pedido_consultado.estado.value }}</strong></p>
-        <div class="request-actions">
+      {% set estado = pedido_consultado.estado.value %}
+      <section class="resultado" aria-live="polite">
+        <p class="sobretitulo">Pedido {{ pedido_consultado.codigo_consulta }}</p>
+        <h2>Estado: {{ estado }}</h2>
+        <p class="resultado-detalhe">
+          {{ pedido_consultado.data_sessao.strftime('%d/%m/%Y') }} ·
+          {{ pedido_consultado.hora_inicio.strftime('%H:%M') }}–{{ pedido_consultado.hora_fim.strftime('%H:%M') }} ·
+          {{ pedido_consultado.localizacao }}
+        </p>
+
+        {% if estado == "Cancelada" %}
+          <p class="aviso aviso--info">Este pedido foi cancelado.</p>
+        {% else %}
+          <ol class="progresso" aria-label="Progresso do pedido">
+            {% for passo in fluxo %}
+              {% set atual = fluxo.index(estado) %}
+              <li class="{{ 'concluido' if loop.index0 < atual else ('atual' if loop.index0 == atual else '') }}"
+                  {% if loop.index0 == atual %}aria-current="step"{% endif %}>{{ passo }}</li>
+            {% endfor %}
+          </ol>
+        {% endif %}
+
+        <div class="acoes">
           {% if link_whatsapp %}
-            <a class="button button--secondary" href="{{ link_whatsapp }}" target="_blank" rel="noopener noreferrer">Falar sobre o pedido pelo WhatsApp</a>
+            <a class="botao botao--secundario" href="{{ link_whatsapp }}" target="_blank" rel="noopener noreferrer">Falar sobre o pedido no WhatsApp</a>
           {% endif %}
-          {% if pedido_consultado.estado.value == "Pendente" %}
-            <form class="cancel-form" method="post" action="{{ url_for('publico.cancelar_pedido', codigo=pedido_consultado.codigo_consulta) }}">
+          {% if estado == "Pendente" %}
+            <form method="post" action="{{ url_for('publico.cancelar_pedido', codigo=pedido_consultado.codigo_consulta) }}">
               <input type="hidden" name="_csrf_token" value="{{ csrf_token }}">
-              <button class="button button--danger" type="submit">Cancelar pedido</button>
+              <button class="botao botao--perigo" type="submit">Cancelar pedido</button>
             </form>
           {% endif %}
         </div>
       </section>
     {% endif %}
-  </section>
-</div>
+  </div>
+</section>
 {% endblock %}

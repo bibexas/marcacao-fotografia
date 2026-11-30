@@ -5,7 +5,7 @@ from marcacao_fotografia.domain.estado_pedido import (
     EstadoPedido,
 )
 from marcacao_fotografia.web.seguranca import validar_csrf
-from marcacao_fotografia.web.decorators import login_required
+from marcacao_fotografia.web.auth import login_required
 from marcacao_fotografia.web.servicos import obter_servicos
 
 admin_bp = Blueprint("admin", __name__, url_prefix="/admin")

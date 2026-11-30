@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block meta %}<meta name="robots" content="noindex">{% endblock %}
+{% block title %}{{ titulo }} — Beatriz Vilaça Fotografia{% endblock %}
+{% block meta_description %}{{ mensagem }}{% endblock %}
+{% block content %}
+<section class="secao pagina-erro">
+  <div class="container container--estreito">
+    <p class="sobretitulo">Erro {{ codigo }}</p>
+    <h1>{{ titulo }}</h1>
+    <p>{{ mensagem }}</p>
+    <div class="acoes acoes--centro">
+      <a class="botao botao--primario" href="{{ url_for('publico.inicio') }}">Voltar ao início</a>
+      <a class="botao botao--secundario" href="{{ url_for('publico.contacto') }}">Marcar sessão</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

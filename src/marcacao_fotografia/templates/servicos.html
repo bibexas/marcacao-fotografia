@@ -1,74 +1,87 @@
 {% extends "base.html" %}
+{% from "_componentes.html" import moldura, cta_final with context %}
 {% set active_page = "servicos" %}
-{% block title %}Serviços — Beatriz Vilaça{% endblock %}
-{% block meta_description %}Serviços e preços de fotografia — retrato individual, eventos noturnos e eventos diários em Braga.{% endblock %}
-{% block body_class %}studio-home studio-services-page{% endblock %}
+{% block title %}Serviços e preços — Beatriz Vilaça{% endblock %}
+{% block meta_description %}Serviços e preços de fotografia — retrato individual, eventos noturnos e eventos diurnos em Braga.{% endblock %}
+{% block body_class %}pagina-servicos{% endblock %}
 {% block content %}
-<div class="page-portfolio">
-    <section class="page-heading container" data-reveal>
-      <p class="overline">Serviços</p>
-      <h1>Pacotes pensados para cada tipo de sessão.</h1>
-      <p>Valores de referência — ajustados consoante local, duração e número de entregáveis. Todos os pacotes incluem alinhamento prévio para preparar a cobertura.</p>
-    </section>
+<section class="cabecalho-pagina">
+  <div class="container">
+    <p class="sobretitulo">Serviços e preços</p>
+    <h1>Pacotes pensados para cada tipo de sessão</h1>
+    <p class="lead">Valores de referência, ajustados ao local, à duração e ao número de fotografias. Todos os pacotes incluem uma conversa prévia para preparar a cobertura.</p>
+  </div>
+</section>
 
-    <section class="container studio-services-content" aria-label="Pacotes de fotografia">
-      <div class="studio-plans studio-service-plans" data-reveal>
-        <article class="studio-plan studio-service-plan">
-          <h2>Sessão individual</h2>
-          <p class="studio-service-description">Sessão em exterior ou localização à escolha para uso pessoal ou profissional.</p>
-          <div class="studio-price">120€<span> / sessão</span></div>
-          <ul>
+<section class="secao secao--compacta" aria-label="Pacotes de fotografia">
+  <div class="container">
+    <div class="grelha-3 planos planos--completos">
+      <article class="plano">
+        {{ moldura("servico-retrato", "Exemplo de sessão de retrato individual", "paisagem") }}
+        <div class="plano-corpo">
+          <h2>Retrato individual</h2>
+          <p>Sessão em exterior ou num local à escolha, para uso pessoal ou profissional.</p>
+          <p class="preco">120€ <span>/ sessão</span></p>
+          <ul class="lista-check">
             <li>1 hora de sessão</li>
             <li>1 local à escolha</li>
             <li>20 fotografias editadas em alta resolução</li>
             <li>Entrega em 5 dias úteis</li>
           </ul>
-          <a class="button button--secondary" href="{{ url_for('publico.contacto') }}">Marcar sessão</a>
-        </article>
-        <article class="studio-plan studio-plan-featured studio-service-plan">
+          <a class="botao botao--secundario" href="{{ url_for('publico.contacto') }}">Marcar retrato</a>
+        </div>
+      </article>
+      <article class="plano plano--destaque">
+        {{ moldura("servico-noturno", "Exemplo de cobertura de evento noturno", "paisagem") }}
+        <div class="plano-corpo">
+          <p class="etiqueta">Mais procurado</p>
           <h2>Evento noturno</h2>
-          <p class="studio-service-description">Cobertura completa de festivais, serenatas, galas e festas em ambiente noturno.</p>
-          <div class="studio-price">950€<span> / dia</span></div>
-          <ul>
+          <p>Cobertura completa de festivais, serenatas, galas e festas em ambiente noturno.</p>
+          <p class="preco">950€ <span>/ dia</span></p>
+          <ul class="lista-check">
             <li>Até 10 horas de cobertura</li>
-            <li>Iluminação dedicada para baixa luz</li>
+            <li>Iluminação dedicada para pouca luz</li>
             <li>400+ fotografias editadas</li>
             <li>Galeria online para partilha rápida</li>
             <li>Entrega completa em até 4 semanas</li>
           </ul>
-          <a class="button button--primary" href="{{ url_for('publico.contacto') }}">Marcar sessão</a>
-        </article>
-        <article class="studio-plan studio-service-plan">
-          <h2>Evento diário</h2>
-          <p class="studio-service-description">Cobertura documental de encontros, iniciativas culturais ou celebrações durante o dia.</p>
-          <div class="studio-price">280€<span> / meio dia</span></div>
-          <ul>
+          <a class="botao botao--primario" href="{{ url_for('publico.contacto') }}">Marcar evento</a>
+        </div>
+      </article>
+      <article class="plano">
+        {{ moldura("servico-diurno", "Exemplo de cobertura de evento diurno", "paisagem") }}
+        <div class="plano-corpo">
+          <h2>Evento diurno</h2>
+          <p>Cobertura documental de encontros, iniciativas culturais ou celebrações durante o dia.</p>
+          <p class="preco">280€ <span>/ meio dia</span></p>
+          <ul class="lista-check">
             <li>4 horas de cobertura</li>
             <li>Seleção narrativa do evento</li>
             <li>80+ fotografias editadas</li>
             <li>Entrega em galeria privada</li>
           </ul>
-          <a class="button button--secondary" href="{{ url_for('publico.contacto') }}">Marcar sessão</a>
-        </article>
-      </div>
-
-      <section class="studio-addons" aria-labelledby="addons-title" data-reveal>
-        <h2 id="addons-title">Extras</h2>
-        <div class="studio-addon-grid">
-          <div class="studio-addon">
-            <h3>Hora extra</h3>
-            <p>80€</p>
-          </div>
-          <div class="studio-addon">
-            <h3>Entrega prioritária (48h)</h3>
-            <p>75€</p>
-          </div>
-          <div class="studio-addon">
-            <h3>Deslocação fora de Braga</h3>
-            <p>A combinar</p>
-          </div>
+          <a class="botao botao--secundario" href="{{ url_for('publico.contacto') }}">Marcar evento</a>
         </div>
-      </section>
-    </section>
-</div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="secao secao--alternada" aria-labelledby="extras-titulo">
+  <div class="container">
+    <div class="secao-cabecalho">
+      <div>
+        <p class="sobretitulo">Extras</p>
+        <h2 id="extras-titulo">Acrescente ao seu pacote</h2>
+      </div>
+    </div>
+    <dl class="extras">
+      <div><dt>Hora extra</dt><dd>80€</dd></div>
+      <div><dt>Entrega prioritária (48 h)</dt><dd>75€</dd></div>
+      <div><dt>Deslocação fora de Braga</dt><dd>A combinar</dd></div>
+    </dl>
+  </div>
+</section>
+
+{{ cta_final() }}
 {% endblock %}

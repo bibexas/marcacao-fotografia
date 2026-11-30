@@ -3,36 +3,49 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  {% block meta %}{% endblock %}
   <meta name="description" content="{% block meta_description %}Beatriz Vilaça Fotografia — eventos académicos, festivais, retratos e celebrações privadas em Braga e no Norte de Portugal.{% endblock %}">
+  <meta name="theme-color" content="#f7f3ec">
   <title>{% block title %}Beatriz Vilaça — Fotografia{% endblock %}</title>
+  <link rel="icon" href="{{ url_for('static', filename='favicon.svg') }}" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,500&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+  <script>
+    (function () {
+      var tema = localStorage.getItem('bv-theme');
+      if (tema === 'dark' || tema === 'light') document.documentElement.setAttribute('data-theme', tema);
+    })();
+  </script>
 </head>
-<body class="{% block body_class %}studio-home{% endblock %}">
+{% set pagina = active_page|default('') %}
+<body class="{% block body_class %}{% endblock %}">
+{% block corpo %}
   <a class="skip-link" href="#conteudo">Saltar para o conteúdo</a>
-  <header class="site-header" data-header>
-    <div class="header-inner">
-      <a class="brand studio-brand" href="{{ url_for('publico.inicio') }}">beatriz vilaça<span class="dot">.</span></a>
-      <nav class="desktop-nav" aria-label="Navegação principal">
-        <a href="{{ url_for('publico.portfolio') }}"{% if active_page|default('') == 'portfolio' %} aria-current="page"{% endif %}>Portefólio</a>
-        <a href="{{ url_for('publico.servicos') }}"{% if active_page|default('') == 'servicos' %} aria-current="page"{% endif %}>Serviços</a>
-        <a href="{{ url_for('publico.sobre') }}"{% if active_page|default('') == 'sobre' %} aria-current="page"{% endif %}>Sobre</a>
-        <a href="{{ url_for('publico.consultar_pedido') }}"{% if active_page|default('') == 'consultar' %} aria-current="page"{% endif %}>Consultar pedido</a>
-        <a class="button button--primary" href="{{ url_for('publico.contacto') }}"{% if active_page|default('') == 'contacto' %} aria-current="page"{% endif %}>Marcar sessão</a>
+
+  <header class="cabecalho" data-header>
+    <div class="container cabecalho-inner">
+      <a class="marca" href="{{ url_for('publico.inicio') }}" aria-label="Beatriz Vilaça Fotografia — início">beatriz vilaça<span>.</span></a>
+      <nav class="nav-principal" aria-label="Navegação principal">
+        <a href="{{ url_for('publico.portfolio') }}"{% if pagina == 'portfolio' %} aria-current="page"{% endif %}>Portefólio</a>
+        <a href="{{ url_for('publico.servicos') }}"{% if pagina == 'servicos' %} aria-current="page"{% endif %}>Serviços e preços</a>
+        <a href="{{ url_for('publico.sobre') }}"{% if pagina == 'sobre' %} aria-current="page"{% endif %}>Sobre</a>
+        <a href="{{ url_for('publico.consultar_pedido') }}"{% if pagina == 'consultar' %} aria-current="page"{% endif %}>Consultar pedido</a>
       </nav>
-      <button class="menu-toggle" type="button" aria-expanded="false" aria-label="Abrir menu">
+      <a class="botao botao--primario botao--pequeno cabecalho-cta" href="{{ url_for('publico.contacto') }}"{% if pagina == 'contacto' %} aria-current="page"{% endif %}>Marcar sessão</a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu-movel" aria-label="Abrir menu">
         <span></span><span></span>
       </button>
     </div>
-    <div class="mobile-menu" aria-hidden="true" inert>
-      <nav aria-label="Navegação móvel">
-        <a href="{{ url_for('publico.portfolio') }}"{% if active_page|default('') == 'portfolio' %} aria-current="page"{% endif %}>Portefólio</a>
-        <a href="{{ url_for('publico.servicos') }}"{% if active_page|default('') == 'servicos' %} aria-current="page"{% endif %}>Serviços</a>
-        <a href="{{ url_for('publico.sobre') }}"{% if active_page|default('') == 'sobre' %} aria-current="page"{% endif %}>Sobre</a>
-        <a href="{{ url_for('publico.consultar_pedido') }}"{% if active_page|default('') == 'consultar' %} aria-current="page"{% endif %}>Consultar pedido</a>
-        <a href="{{ url_for('publico.contacto') }}"{% if active_page|default('') == 'contacto' %} aria-current="page"{% endif %}>Marcar sessão</a>
+    <div class="menu-movel mobile-menu" id="menu-movel" aria-hidden="true" inert>
+      <nav class="container" aria-label="Navegação móvel">
+        <a href="{{ url_for('publico.inicio') }}"{% if pagina == '' %} aria-current="page"{% endif %}>Início</a>
+        <a href="{{ url_for('publico.portfolio') }}"{% if pagina == 'portfolio' %} aria-current="page"{% endif %}>Portefólio</a>
+        <a href="{{ url_for('publico.servicos') }}"{% if pagina == 'servicos' %} aria-current="page"{% endif %}>Serviços e preços</a>
+        <a href="{{ url_for('publico.sobre') }}"{% if pagina == 'sobre' %} aria-current="page"{% endif %}>Sobre</a>
+        <a href="{{ url_for('publico.consultar_pedido') }}"{% if pagina == 'consultar' %} aria-current="page"{% endif %}>Consultar pedido</a>
+        <a class="botao botao--primario" href="{{ url_for('publico.contacto') }}">Marcar sessão</a>
       </nav>
     </div>
   </header>
@@ -41,13 +54,37 @@
     {% block content %}{% endblock %}
   </main>
 
-  <footer class="studio-footer">
-    <div class="container studio-footer-inner">
+  <footer class="rodape">
+    <div class="container rodape-grelha">
+      <div class="rodape-marca">
+        <a class="marca" href="{{ url_for('publico.inicio') }}">beatriz vilaça<span>.</span></a>
+        <p>Fotografia de eventos e retrato em Braga e no Norte de Portugal.</p>
+      </div>
+      <nav class="rodape-links" aria-label="Ligações do rodapé">
+        <a href="{{ url_for('publico.portfolio') }}">Portefólio</a>
+        <a href="{{ url_for('publico.servicos') }}">Serviços e preços</a>
+        <a href="{{ url_for('publico.sobre') }}">Sobre</a>
+        <a href="{{ url_for('publico.consultar_pedido') }}">Consultar pedido</a>
+      </nav>
+      <div class="rodape-contactos">
+        <a href="mailto:abeatrizvg@outlook.pt">abeatrizvg@outlook.pt</a>
+        <a href="tel:+351933360367">+351 933 360 367</a>
+        <a href="https://instagram.com/beatrizvilaca.fotografia" target="_blank" rel="noopener noreferrer">@beatrizvilaca.fotografia</a>
+      </div>
+    </div>
+    <div class="container rodape-base">
       <span>© <span data-year>2026</span> Beatriz Vilaça Fotografia · Braga</span>
-      <button class="theme-toggle" data-theme-toggle type="button" aria-label="Alternar tema claro/escuro">modo escuro</button>
-      <a href="{{ url_for('publico.inicio') }}">Voltar ao início</a>
+      <button class="tema-toggle" data-theme-toggle type="button">modo escuro</button>
     </div>
   </footer>
+
+  {% if pagina != 'contacto' %}
+    <div class="cta-movel">
+      <a class="botao botao--primario" href="{{ url_for('publico.contacto') }}">Marcar sessão</a>
+    </div>
+  {% endif %}
+
+{% endblock %}
   <script src="{{ url_for('static', filename='js/main.js') }}" defer></script>
 </body>
 </html>

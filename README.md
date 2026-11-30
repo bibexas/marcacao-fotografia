@@ -27,12 +27,16 @@ Para a minha equipa este sistema traz a vantagem de centralizar a gestão dos pe
 │   ├── domain/                    # Entidades, validações e estados do domínio
 │   ├── repositories/              # Operações de leitura e escrita na base de dados
 │   ├── services/                  # Regras de negócio e fluxos da aplicação
-│   ├── templates/                 # Páginas Jinja/HTML pública e administrativa
+│   ├── templates/                 # Páginas HTML (Jinja), públicas e de administração
+│   ├── static/
+│   │   ├── css/styles.css         # Folha de estilos única do site e do painel
+│   │   ├── js/main.js             # Menu, tema, filtros do portefólio e horários livres
+│   │   └── img/fotos/             # Fotografias do site (ver LEIA-ME.md nesta pasta)
 │   ├── tests/                     # Testes unitários e de integração com mocks
 │   └── web/
-│       ├── auth.py                # Rotas de login e logout
+│       ├── auth.py                # Login, logout e proteção das rotas (login_required)
 │       ├── admin.py               # Rotas e ações do painel administrativo
-│       ├── decorators.py          # Proteção das rotas administrativas
+│       ├── fotos.py               # Encontra as fotografias reais para as molduras
 │       ├── seguranca.py           # Validação CSRF e limite de requisições
 │       ├── servicos.py            # Construção dos serviços e gestão da ligação
 │       └── publico.py             # Rotas públicas: páginas, marcação, consulta e cancelamento

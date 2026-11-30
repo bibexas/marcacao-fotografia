@@ -1,0 +1,32 @@
+{% macro moldura(nome, alt, formato="retrato", prioridade=false, classe="") %}
+  {%- set src = url_foto(nome) -%}
+  <div class="moldura moldura--{{ formato }} {{ classe }}">
+    {%- if src %}
+      <img src="{{ src }}" alt="{{ alt }}" decoding="async"
+           {%- if prioridade %} fetchpriority="high"{% else %} loading="lazy"{% endif %}>
+    {%- else %}
+      <div class="moldura-vazia" role="img" aria-label="{{ alt }}">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M4 8h3l1.6-2h6.8L17 8h3v11H4z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+          <circle cx="12" cy="13.2" r="3.4" fill="none" stroke="currentColor" stroke-width="1.4"/>
+        </svg>
+        <span class="moldura-nome">{{ nome }}.jpg</span>
+      </div>
+    {%- endif %}
+  </div>
+{%- endmacro %}
+
+{% macro cta_final() %}
+<section class="cta-final">
+  <div class="container cta-final-inner" data-reveal>
+    <div>
+      <h2>Tem uma data em mente?</h2>
+      <p>Veja os horários livres e faça o pedido em poucos minutos. Só fica confirmado depois de falarmos.</p>
+    </div>
+    <div class="acoes">
+      <a class="botao botao--primario" href="{{ url_for('publico.contacto') }}">Ver disponibilidade</a>
+      <a class="botao botao--fantasma" href="https://instagram.com/beatrizvilaca.fotografia" target="_blank" rel="noopener noreferrer">Ver Instagram</a>
+    </div>
+  </div>
+</section>
+{%- endmacro %}

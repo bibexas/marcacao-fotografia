@@ -1,48 +1,52 @@
 {% extends "base.html" %}
+{% from "_componentes.html" import moldura, cta_final with context %}
 {% set active_page = "sobre" %}
 {% block title %}Sobre — Beatriz Vilaça{% endblock %}
-{% block meta_description %}Conhece a Beatriz Vilaça — fotógrafa de eventos e retrato baseada em Braga, com formação em Audiovisual e Multimédia.{% endblock %}
-{% block body_class %}studio-home studio-about-page{% endblock %}
+{% block meta_description %}Conheça a Beatriz Vilaça — fotógrafa de eventos e retrato baseada em Braga, com formação em Audiovisual e Multimédia.{% endblock %}
+{% block body_class %}pagina-sobre{% endblock %}
 {% block content %}
-<div class="page-about">
-    <section class="page-heading container" data-reveal>
-      <p class="overline">Sobre</p>
-      <h1>Fotografia com espaço para o inesperado.</h1>
-    </section>
-
-    <section class="container studio-about-layout" aria-label="Sobre Beatriz Vilaça">
-      <div class="studio-about-copy" data-reveal>
-        <p>Trabalho com luz natural sempre que possível e flash controlado quando a noite o exige — deixando espaço para o inesperado, porque é aí que costuma estar o melhor registo.</p>
-        <p>Baseada em Braga e formada em Ciências da Comunicação (Audiovisual e Multimédia) pela Universidade do Minho, comecei a fotografar eventos académicos e festivais culturais em 2023. Hoje divido a câmara entre coberturas de palco, serenatas, celebrações privadas e sessões de retrato — sempre com atenção à narrativa visual e ao conforto de quem está a ser fotografado.</p>
-
-        <div class="studio-about-stats" aria-label="Experiência">
-          <div class="studio-about-stat">
-            <strong>2023</strong>
-            <span>início do percurso</span>
-          </div>
-          <div class="studio-about-stat">
-            <strong>20+</strong>
-            <span>eventos fotografados</span>
-          </div>
-          <div class="studio-about-stat">
-            <strong>Braga</strong>
-            <span>base e deslocações</span>
-          </div>
-        </div>
+<section class="secao">
+  <div class="container sobre-grelha">
+    <div class="sobre-foto">
+      {{ moldura("sobre-retrato", "Retrato de Beatriz Vilaça", "retrato", prioridade=true) }}
+    </div>
+    <div class="sobre-texto">
+      <p class="sobretitulo">Sobre</p>
+      <h1>Olá, sou a Beatriz.</h1>
+      <p class="lead">Fotografo com espaço para o inesperado — porque é aí que costuma estar o melhor registo.</p>
+      <p>Sou de Braga e formei-me em Ciências da Comunicação (Audiovisual e Multimédia) na Universidade do Minho. Comecei a fotografar eventos académicos e festivais culturais em 2023 e hoje divido a câmara entre coberturas de palco, serenatas, celebrações privadas e sessões de retrato.</p>
+      <p>Trabalho com luz natural sempre que possível e com flash controlado quando a noite o exige, sempre com atenção à narrativa visual e ao conforto de quem está à frente da câmara.</p>
+      <ul class="numeros" aria-label="Experiência">
+        <li><strong>2023</strong><span>início do percurso</span></li>
+        <li><strong>20+</strong><span>eventos fotografados</span></li>
+        <li><strong>Braga</strong><span>base e deslocações</span></li>
+      </ul>
+      <div class="acoes">
+        <a class="botao botao--primario" href="{{ url_for('publico.contacto') }}">Falar sobre a minha sessão</a>
+        <a class="botao botao--secundario" href="{{ url_for('publico.portfolio') }}">Ver portefólio</a>
       </div>
+    </div>
+  </div>
+</section>
 
-      <aside class="studio-gear" data-reveal>
-        <h2>Como trabalho</h2>
-        <dl>
-          <div><dt>Câmara</dt><dd>Canon EOS 2000D</dd></div>
-          <div><dt>Iluminação</dt><dd>Flash externo Neewer Z880C</dd></div>
-          <div><dt>Edição</dt><dd>Adobe Lightroom — cor fiel e contraste equilibrado</dd></div>
-          <div><dt>Entrega</dt><dd>Galeria online privada em alta resolução</dd></div>
-          <div><dt>Foco</dt><dd>Festivais, eventos académicos, retratos e celebrações</dd></div>
-          <div><dt>Área</dt><dd>Braga, Norte e deslocações a combinar</dd></div>
-        </dl>
-        <a class="button button--secondary" href="{{ url_for('publico.contacto') }}">Fala comigo sobre a tua sessão</a>
-      </aside>
-    </section>
-</div>
+<section class="secao secao--alternada" aria-labelledby="como-trabalho">
+  <div class="container">
+    <div class="secao-cabecalho">
+      <div>
+        <p class="sobretitulo">Processo</p>
+        <h2 id="como-trabalho">Como trabalho</h2>
+      </div>
+    </div>
+    <dl class="ficha">
+      <div><dt>Câmara</dt><dd>Canon EOS 2000D</dd></div>
+      <div><dt>Iluminação</dt><dd>Flash externo Neewer Z880C</dd></div>
+      <div><dt>Edição</dt><dd>Adobe Lightroom — cor fiel e contraste equilibrado</dd></div>
+      <div><dt>Entrega</dt><dd>Galeria online privada em alta resolução</dd></div>
+      <div><dt>Especialidade</dt><dd>Festivais, eventos académicos, retratos e celebrações</dd></div>
+      <div><dt>Área</dt><dd>Braga, Norte e deslocações a combinar</dd></div>
+    </dl>
+  </div>
+</section>
+
+{{ cta_final() }}
 {% endblock %}
